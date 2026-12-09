@@ -1,0 +1,72 @@
+
+<dialog-generic></dialog-generic>
+
+<ng-template #dialogAddOption>
+  <h2 #dialogTitle matDialogTitle class="dialog-generic-title">Add Option</h2>
+  <mat-dialog-content class="no-overflow">
+    <span #dialogMessage class="dialog-generic-message"></span>
+      <mat-form-field class="cover-width">
+        <input matInput ng-Model="regionName" placeholder="The regions's name" title="The regions's name" />
+      </mat-form-field>
+      <mat-form-field class="cover-width-50-pct">
+        <input matInput ng-Model="regionCode" placeholder="The regions's code" title="The regions's code" />
+      </mat-form-field>
+      <div class="block">
+        <!-- for future options -->
+      </div>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button #buttonOk class="dialog-generic-button-ok" mat-button color="primary" [mat-dialog-close]="true"></button>
+    <button #buttonCancel class="dialog-generic-button-cancel" mat-button color="primary" [mat-dialog-close]="false"></button>
+  </mat-dialog-actions>
+</ng-template>
+
+
+<div class="flex-container cover padding-lg centered border-box">
+  <div class="cover-width font-lg bold">
+    <div class="flex-row margin-tb-lg">
+      <div class="right"><a routerLink="/dashboard">
+        <span class="fa-solid fa-circle-arrow-left font-xlg" style="color:var(--basecss-primary-color-hover);">&nbsp;</span></a>
+      </div>
+      <div [class]="'fa-solid fa-clipboard-check font-xlg cover-32x32 padding-lr-md'" style="color:var(--basecss-primary-color-hover);">
+       &nbsp;
+      </div>
+      <div>
+        <span style="color:var(--basecss-primary-color-hover);">System Access Options</span>
+      </div>
+    </div>
+  </div>
+  <div class="flex flow-column cover-width justify-center align-items-center center gap-sm" style="min-width:75%;">
+      <div class="flex flow-column cover-width-80-pct center font-md gap-sm padding-tb-lg">
+          <div class="flex flow-row padding-md bg-efefef border-box">
+            <div class="flex-item-70-pct bold">Display Name</div>
+            <div class="flex-item-15-pct bold">Sort</div>
+            <div class="flex-item-15-pct site-link clickable bold">&nbsp;</div>
+          </div>
+          <div class="flex flow-row gap-sm" *ngFor="let option of _options">
+              <div class="flex-item-70-pct bold" style="font-size:1.25em;">
+                {{ option.displayName }}
+              </div>
+              <div class="flex-item-15-pct">
+                <input type="text" value="{{ option.sort }}" class="cover-40x40 text-center font-lg" style="max-width:50px;" size="1" maxlength="3" [(ngModel)]="option.sort" autoTrigger [autoTriggerDelay]="1000" (autoTriggerCall)="updateOption(option, $event)" />
+              </div>
+              <div class="flex-item-15-pct site-link clickable bold" style="color:var(--basecss-primary-color-hover);" (click)="deleteOption(option)">DELETE</div>
+          </div>
+          <div class="flex flow-row gap-sm">
+            <div class="flex-item-70-pct bold" style="font-size:1.25em;">
+              <input type="text" value="" class="cover-40x40 font-lg" [(ngModel)]="_workingNewOption.displayName" />
+            </div>
+            <div class="flex-item-15-pct">
+              <div class="button" (click)="addOption()">
+                ADD OPTION
+              </div>
+            </div>
+            <div class="flex-item-15-pct site-link clickable bold blue">
+              &nbsp;
+            </div>
+        </div>
+      </div>
+  </div>
+</div>
+
+

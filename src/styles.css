@@ -1,0 +1,77 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { 
+    height: 100%; 
+}
+
+body { 
+    margin: 0; 
+    font-family: "Montserrat", "Helvetica Neue", sans-serif; 
+}
+
+app-view-order-form {
+  display: inline-block;
+  width:100%;
+  height:100%;
+  min-height:100%;
+  flex-basis:100%;
+}
+
+app-view-landing {
+  display: inline-block;
+  width:100%;
+  height:100%;
+}
+
+app-narf-form {
+  width:100%;
+  height:100%;
+  min-height:100%;
+  flex-basis:100%;
+  background-color:#eee;
+}
+
+app-view-dashboard {
+  width:100%;
+  height:100%;
+  min-height:100%;
+  flex-basis:100%;
+  background-color:#eee;
+}
+
+app-view-browse-home {
+  width:100%;
+  height:100%;
+  min-height:100%;
+  flex-basis:100%;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: #fff;
+}
+
+.mat-mdc-table {
+  background-color: transparent;
+}
+
+.mat-ripple-element {
+  mix-blend-mode: color-burn;
+}
+
+.mat-simple-snackbar-action {
+  color:#dd0ba9;
+  font-weight: bolder !important;
+}
+
+.mat-snack-bar-container {
+  background-color: #1f8cf1;
+  color: #fff;
+}
+
+.mdc-list-item__primary-text {
+  width:100%;
+}
+
+.cdk-overlay-dark-backdrop {
+  backdrop-filter: blur(5px);
+}

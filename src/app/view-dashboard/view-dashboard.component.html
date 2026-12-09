@@ -1,0 +1,26 @@
+<div class="flex flow-column gap-sm cover-width-80-pct center cover-width-for-small-down" style="max-width:700px;">
+    <div class="flex-item-20-pct cover-width text-center-for-medium-down margin-tb-xxxlg clear">
+        <span class="font-xxxlg bold" style="color:var(--basecss-primary-color-hover);">Services</span>
+    </div>
+    <div class="flex flow-column flex-item-80-pct cover-width center bg-white shadowed">
+        <div class="flex flow-column gap-sm cover-width-95-pct center margin-tb-md padding-tb-md clear">
+            <div class="flex flow-row gap-sm padding-tb-md padding-tb-lg-for-small-down align-items-center hover-background-color clickable" style="--hover-background-color-color:var(--basecss-primary-color-hover-fade);" *ngIf="_appStateInfo.astat.canCreate=='true' || true">
+                <div class="padding-md"><span class="fa-solid fa-plug-circle-plus font-xlg"></span></div>
+                <a routerLink="/access-request"><span class="font-xlg font-lg-for-medium-down clickable">Network Access Request Form</span></a>
+            </div>
+            <div class="flex flow-row gap-sm padding-tb-md padding-tb-lg-for-small-down align-items-center hover-background-color clickable" style="--hover-background-color-color:var(--basecss-primary-color-hover-fade);" *ngIf="_appStateInfo.astat.canCreate=='true' || true">
+                <div class="padding-md"><span class="fa-solid fa-wrench font-xlg"></span></div>
+                <a routerLink="/admin/system-access-options"><span class="font-xlg font-lg-for-medium-down clickable">Edit System Access Options</span></a>
+            </div>
+            <div *ngIf="_appStateInfo.astat.canCreate=='0123'">
+                <span class="bold red">
+                    You may not have access to some features. Please contact your IT admin.
+                </span>
+            </div>
+        </div>
+    </div>
+    <div class="cover clear text-center" style="margin:2em auto;">
+        <div class="show-for-medium-up hide-for-small-down"><br /><br /></div>
+        <object id="site_it_bot_object" src="assets/images/anim-it-bot-fall-intro-aloha.svg" data="assets/images/anim-it-bot-fall-intro-aloha.svg" type="image/svg+xml" [ngClass]="(true ? 'hide' : '')" style="min-width:400px;width:60%;opacity:0.9;"></object>
+    </div>
+</div>

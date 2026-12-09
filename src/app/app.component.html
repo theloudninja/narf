@@ -1,0 +1,286 @@
+<ng-container #container_main [ngTemplateOutlet]="getViewTemplate()"></ng-container>
+
+<ng-template #template_empty>
+  <router-outlet #router_empty></router-outlet>
+</ng-template>
+
+<ng-template #template_landing>
+  <router-outlet #router_landing></router-outlet>
+</ng-template>
+
+<ng-template #template_interior>
+    <div class="site-layout-shift -cover">
+        <div class="relative" style="grid-area:left;overflow:hidden;">
+            <div class="absolute cover bg-fafafa shadowed-inner-md">
+                <div class="cover-width text-right" style="z-index: 1;">
+                    <div onclick="basejs.app.closeShift()" class="padding-md border-box clickable">
+                        <span class="fa-solid fa-circle-xmark font-xlg black"></span>
+                    </div>
+                </div>
+                <div class="flex flow-column margin-tb-xxxlg grey-light text-center justify-center gap-sm">
+                    <span class="fa-solid fa-table font-size hide" style="--font-size:6em;"></span>
+                    <div class="cover-100x100 center">
+                        <svg id="Layer_2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77.54 76.34"><defs><style>.cls-apps-bg-1{fill:#ccc;}</style></defs><g id="Layer_1-2"><rect class="cls-apps-bg-1" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" y="27.17" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" y="54.34" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" x="27.26" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" x="27.26" y="27.17" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" x="27.26" y="54.34" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" x="55.54" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" x="55.54" y="27.17" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" x="55.54" y="54.34" width="21.99" height="21.99"/></g></svg>
+                    </div>
+                    <span class="font-md bold keep-all">More apps coming soon!</span>
+                </div>
+            </div>
+        </div>
+        <div class="" style="grid-area:top;">
+          <!-- expandable top area; put content here -->
+        </div>
+        <div class="" style="grid-area:right;">
+            <div class="relative flex flow-colum cover justify-center align-items-flex-start bg-fafafa shadowed-inner-md">
+                <div class="absolute cover-width text-left" style="z-index: 1;">
+                    <div onclick="basejs.app.closeShift()" class="padding-md border-box clickable">
+                        <span class="fa-solid fa-circle-xmark font-xlg black"></span>
+                    </div>
+                </div>
+                <div class="flex flow-column margin-tb-xxxlg grey text-center gap-sm">
+                    <span class="fa-solid fa-bell font-size" style="--font-size:6em;"></span>
+                    <span class="font-md bold">No alerts right now!</span>
+                </div>
+            </div>
+        </div>
+        <div class="" style="grid-area:bottom;">
+          <!-- expandable left side area; put content here -->
+        </div>
+        <div class="site-layout" style="grid-area:main;">
+            <header class="site-header flex-item-2p5-p rule-bottom" style="background-color:var(--basecss-primary-color);-background-image:url('assets/images/site-header-background.svg');background-position: bottom center;background-size:cover;background-repeat:no-repeat;">
+                    <div id="site_apps_button_background" class="flex flow-column cover-height text-center justify-flex-start">
+                        <div id="site_apps_button" matRippleHover class="cover-35x35 padding-lg text-center white clickable relative hover-background-color-color" style="aspect-ratio:1;--hover-background-color:#0081c9;" onclick="basejs.app.toggleLayoutShift({ direction: 'right' });$('#site_apps_button_background').toggleClass('hovered-all');" title="See all apps">
+                            <svg id="Layer_2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77.54 76.34"><defs><style>.cls-1{fill:#fff;}</style></defs><g id="Layer_1-2"><rect class="cls-1" width="21.99" height="21.99"/><rect class="cls-1" y="27.17" width="21.99" height="21.99"/><rect class="cls-1" y="54.34" width="21.99" height="21.99"/><rect class="cls-1" x="27.26" width="21.99" height="21.99"/><rect class="cls-1" x="27.26" y="27.17" width="21.99" height="21.99"/><rect class="cls-1" x="27.26" y="54.34" width="21.99" height="21.99"/><rect class="cls-1" x="55.54" width="21.99" height="21.99"/><rect class="cls-1" x="55.54" y="27.17" width="21.99" height="21.99"/><rect class="cls-1" x="55.54" y="54.34" width="21.99" height="21.99"/></g></svg>
+                        </div>
+                    </div>
+                    <div class="site-header-inner gap-xsm-for-medium-down">
+                        <div class="site-header-logo-container flex flow-row flex-item-25-p margin-lr-sm -padding-tb-sm" style="column-gap:0.125rem;">
+                            <div class="flex flow-column cover-width padding-tb-md-lg align-items-flex-start justify-flex-start white">
+                                <div routerLink="/" class="site-logo cover-width flex-item-2p5-p clickable">
+                                    <div class="flex flow-row cover-width center-for-large-up align-items-center justify-center gap-sm text-center">
+                                        <span class="fa-solid fa-box font-xxlg hide">&nbsp;&nbsp;</span>
+                                        <div class="hide cover-40x40"><img src="/assets/images/prh-logo-p-white.svg" /></div>
+                                        <div class="hide-for-medium-down" style="width:20em;"><img src="/assets/images/logo-information-technology.svg" /></div>
+                                        <span class="hide-for-large-up font-lg" style="max-width:11rem;">IT</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="site-header-nav-container flex-item-50-p hide">
+                            <div class="site-header-nav flex-no-grow center cover-width-for-medium-down hide" style="flex-grow:0;max-width:40rem;justify-content:space-evenly !important;">
+                                <div class="site-header-search relative flex-item-1">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="site-header-utility-container flex-item-25-p hide">
+                            <div class="site-header-utility hide">
+                                <div class="site-header-userinfo-container flex-row overflow-hidden" *ngIf="isLoggedIn()">
+                                    <div class="site-header-userinfo-name flex-item-2"><span class="font-md-for-large-up font-lg-for-medium-down nowrap white">{{ this.getUserDisplayName() }}</span></div>
+                                    <div class="site-header-userinfo-signout relative flex-item-2 text-left"><a asp-page="Logout" class="font-md-for-large-up font-lg-for-medium-down white" (click)="this.logOut()"><span matRippleHover>(sign&nbsp;out)</span></a></div>
+                                </div>
+                                <div class="site-header-userinfo-container flex-row overflow-hidden" *ngIf="!isLoggedIn()">
+                                    <div class="site-header-userinfo-signout relative flex-item-1 text-center"><a class="font-md-for-large-up font-lg-for-medium-down white" (click)="this.logIn()"><span matRippleHover>Sign In</span></a></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div #userInfoButton class="flex flow-column cover-height" style="width:65px;outline-width:0px;outline-style:dashed;outline-color: #0081c9;">
+                        <div matRippleHover class="relative padding-lg border-box circle -hover-background-color clickable" style="--hover-background-color-color:#026194;-webkit-mask-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAA5JREFUeNpiYGBgAAgwAAAEAAGbA+oJAAAAAElFTkSuQmCC);" (click)="openUserInfo()" title="User info">
+                            <div class="flex cover justify-center align-items-center border-box">
+                                <div class="fa-solid fa-circle-user font-xxlg" style="color:#fff;"></div>
+                            </div>
+                        </div>
+                        <div #userInfoDropdown class="absolute border-round-sm bg-fff shadowed-sm-light hide" style="width:10em;min-width:10em;height:10em;margin-top:3.5em;margin-left:-3em;z-index:1100;">
+                            <div class="flex flow-column cover padding-sm border-box">
+                                <div class="flex-item-5-pct padding-tb-sm rule-bottom">
+                                    <span class="grey-777">{{ this.getUserDisplayName() }}</span>
+                                </div>
+                                <div class="flex-item-90-pct">
+                                    &nbsp;
+                                </div>
+                                <div class="relative flex-item-5-pct padding-tb-sm rule-top" *ngIf="isLoggedIn()">
+                                    <div matRippleHover class="relative font-md clickable" (click)="this.logOut()">
+                                        <span>sign&nbsp;out</span>&nbsp;&nbsp;
+                                        <span class="fa-solid fa-right-from-bracket"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative flex flow-column cover-height" style="width:65px;">
+                        <div matRippleHover class="relative padding-lg border-box circle -hover-background-color clickable" style="--hover-background-color-color:#026194;-webkit-mask-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAA5JREFUeNpiYGBgAAgwAAAEAAGbA+oJAAAAAElFTkSuQmCC);" onclick="basejs.app.toggleLayoutShift({ direction: 'left' });" title="Alerts">
+                            <div class="flex cover justify-center align-items-center border-box">
+                                <div class="fa-solid fa-bell font-xxlg white"></div>
+                            </div>
+                        </div>
+                    </div>
+            </header>
+            <main #body_interior class="site-body-container flex-item-95-p anim-slide-left-fade-in" style="--slide-x-start:25%;--slide-x-end:0%;">
+                <div class="site-body cover flex-column cover-height no-padding" style="height:100%;min-height:100%;background-image:url('assets/images/site-page-background-green.svg');background-position: bottom center;background-size:cover;background-repeat:no-repeat;background-color: transparent;">
+                    <router-outlet #router_admin_interior></router-outlet>
+                </div>
+            </main>
+            <footer class="site-footer flex-item-2p5-p rule-top hide" style="background-color:#0081c9;;">
+                <div class="site-footer-title-container flex-item-50-p">
+                    <div class="site-footer-title white">
+                        Copyright {{ _dateInfo.year }}
+                    </div>
+                </div>
+                <div class="site-footer-nav-container flex-item-50-p">
+                    <div class="site-footer-nav flex-row hide">
+                        <div class="flex-item-4 hover-background-color" style="--hover-background-color:#3a99f1;">
+                            <a routerLink="about" class="site-link" style="color:#0f4679;">about</a>
+                        </div>
+                        <div class="flex-item-4 hover-background-color" style="--hover-background-color:#3a99f1;">
+                            <a class="site-link" style="color:#0f4679;">news</a>
+                        </div>
+                        <div class="flex-item-4 hover-background-color" style="--hover-background-color:#3a99f1;">
+                            <a class="site-link" style="color:#0f4679;">privacy</a>
+                        </div>
+                        <div class="flex-item-4 hover-background-color" style="--hover-background-color:#3a99f1;">
+                            <a class="site-link" style="color:#0f4679;">more</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+</ng-template>
+
+
+<ng-template #template_admin_interior>
+    <div class="site-layout-shift -cover">
+        <div class="relative" style="grid-area:left;overflow:hidden;">
+            <div class="absolute cover bg-fafafa shadowed-inner-md">
+                <div class="cover-width text-right" style="z-index: 1;">
+                    <div onclick="basejs.app.closeShift()" class="padding-md border-box clickable">
+                        <span class="fa-solid fa-circle-xmark font-xlg black"></span>
+                    </div>
+                </div>
+                <div class="flex flow-column margin-tb-xxxlg grey-light text-center justify-center gap-sm">
+                    <span class="fa-solid fa-table font-size hide" style="--font-size:6em;"></span>
+                    <div class="cover-100x100 center">
+                        <svg id="Layer_2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77.54 76.34"><defs><style>.cls-apps-bg-1{fill:#ccc;}</style></defs><g id="Layer_1-2"><rect class="cls-apps-bg-1" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" y="27.17" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" y="54.34" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" x="27.26" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" x="27.26" y="27.17" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" x="27.26" y="54.34" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" x="55.54" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" x="55.54" y="27.17" width="21.99" height="21.99"/><rect class="cls-apps-bg-1" x="55.54" y="54.34" width="21.99" height="21.99"/></g></svg>
+                    </div>
+                    <span class="font-md bold keep-all">More apps coming soon!</span>
+                </div>
+            </div>
+        </div>
+        <div class="" style="grid-area:top;">
+          <!-- expandable top area; put content here -->
+        </div>
+        <div class="" style="grid-area:right;">
+            <div class="relative flex flow-colum cover justify-center align-items-flex-start bg-fafafa shadowed-inner-md">
+                <div class="absolute cover-width text-left" style="z-index: 1;">
+                    <div onclick="basejs.app.closeShift()" class="padding-md border-box clickable">
+                        <span class="fa-solid fa-circle-xmark font-xlg black"></span>
+                    </div>
+                </div>
+                <div class="flex flow-column margin-tb-xxxlg grey text-center gap-sm">
+                    <span class="fa-solid fa-bell font-size" style="--font-size:6em;"></span>
+                    <span class="font-md bold">No alerts right now!</span>
+                </div>
+            </div>
+        </div>
+        <div class="" style="grid-area:bottom;">
+          <!-- expandable left side area; put content here -->
+        </div>
+        <div class="site-layout" style="grid-area:main;">
+            <header class="site-header flex-item-2p5-p rule-bottom" style="background-color:var(--basecss-primary-color);-background-image:url('assets/images/site-header-background.svg');background-position: bottom center;background-size:cover;background-repeat:no-repeat;">
+                    <div id="site_apps_button_background" class="flex flow-column cover-height text-center justify-flex-start">
+                        <div id="site_apps_button" matRippleHover class="cover-35x35 padding-lg text-center white clickable relative hover-background-color-color" style="aspect-ratio:1;--hover-background-color:#0081c9;" onclick="basejs.app.toggleLayoutShift({ direction: 'right' });$('#site_apps_button_background').toggleClass('hovered-all');" title="See all apps">
+                            <svg id="Layer_2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 77.54 76.34"><defs><style>.cls-1{fill:#fff;}</style></defs><g id="Layer_1-2"><rect class="cls-1" width="21.99" height="21.99"/><rect class="cls-1" y="27.17" width="21.99" height="21.99"/><rect class="cls-1" y="54.34" width="21.99" height="21.99"/><rect class="cls-1" x="27.26" width="21.99" height="21.99"/><rect class="cls-1" x="27.26" y="27.17" width="21.99" height="21.99"/><rect class="cls-1" x="27.26" y="54.34" width="21.99" height="21.99"/><rect class="cls-1" x="55.54" width="21.99" height="21.99"/><rect class="cls-1" x="55.54" y="27.17" width="21.99" height="21.99"/><rect class="cls-1" x="55.54" y="54.34" width="21.99" height="21.99"/></g></svg>
+                        </div>
+                    </div>
+                    <div class="site-header-inner gap-xsm-for-medium-down">
+                        <div class="site-header-logo-container flex flow-row flex-item-25-p margin-lr-sm -padding-tb-sm" style="column-gap:0.125rem;">
+                            <div class="flex flow-column cover-width padding-tb-md-lg align-items-flex-start justify-flex-start white">
+                                <div routerLink="/" class="site-logo cover-width flex-item-2p5-p clickable">
+                                    <div class="flex flow-row cover-width center-for-large-up align-items-center justify-center gap-sm text-center">
+                                        <span class="fa-solid fa-box font-xxlg hide">&nbsp;&nbsp;</span>
+                                        <div class="hide cover-40x40"><img src="/assets/images/prh-logo-p-white.svg" /></div>
+                                        <div class="hide-for-medium-down" style="width:20em;"><img src="/assets/images/logo-information-technology.svg" /></div>
+                                        <span class="hide-for-large-up font-lg" style="max-width:11rem;">IT</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="site-header-nav-container flex-item-50-p hide">
+                            <div class="site-header-nav flex-no-grow center cover-width-for-medium-down hide" style="flex-grow:0;max-width:40rem;justify-content:space-evenly !important;">
+                                <div class="site-header-search relative flex-item-1">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="site-header-utility-container flex-item-25-p hide">
+                            <div class="site-header-utility hide">
+                                <div class="site-header-userinfo-container flex-row overflow-hidden" *ngIf="isLoggedIn()">
+                                    <div class="site-header-userinfo-name flex-item-2"><span class="font-md-for-large-up font-lg-for-medium-down nowrap white">{{ this.getUserDisplayName() }}</span></div>
+                                    <div class="site-header-userinfo-signout relative flex-item-2 text-left"><a asp-page="Logout" class="font-md-for-large-up font-lg-for-medium-down white" (click)="this.logOut()"><span matRippleHover>(sign&nbsp;out)</span></a></div>
+                                </div>
+                                <div class="site-header-userinfo-container flex-row overflow-hidden" *ngIf="!isLoggedIn()">
+                                    <div class="site-header-userinfo-signout relative flex-item-1 text-center"><a class="font-md-for-large-up font-lg-for-medium-down white" (click)="this.logIn()"><span matRippleHover>Sign In</span></a></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div #userInfoButton class="flex flow-column cover-height" style="width:65px;outline-width:0px;outline-style:dashed;outline-color: #0081c9;">
+                        <div matRippleHover class="relative padding-lg border-box circle -hover-background-color clickable" style="--hover-background-color-color:#026194;-webkit-mask-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAA5JREFUeNpiYGBgAAgwAAAEAAGbA+oJAAAAAElFTkSuQmCC);" (click)="openUserInfo()" title="User info">
+                            <div class="flex cover justify-center align-items-center border-box">
+                                <div class="fa-solid fa-circle-user font-xxlg" style="color:#fff;"></div>
+                            </div>
+                        </div>
+                        <div #userInfoDropdown class="absolute border-round-sm bg-fff shadowed-sm-light hide" style="width:10em;min-width:10em;height:10em;margin-top:3.5em;margin-left:-3em;z-index:1100;">
+                            <div class="flex flow-column cover padding-sm border-box">
+                                <div class="flex-item-5-pct padding-tb-sm rule-bottom">
+                                    <span class="grey-777">{{ this.getUserDisplayName() }}</span>
+                                </div>
+                                <div class="flex-item-90-pct">
+                                    &nbsp;
+                                </div>
+                                <div class="relative flex-item-5-pct padding-tb-sm rule-top" *ngIf="isLoggedIn()">
+                                    <div matRippleHover class="relative font-md clickable" (click)="this.logOut()">
+                                        <span>sign&nbsp;out</span>&nbsp;&nbsp;
+                                        <span class="fa-solid fa-right-from-bracket"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative flex flow-column cover-height" style="width:65px;">
+                        <div matRippleHover class="relative padding-lg border-box circle -hover-background-color clickable" style="--hover-background-color-color:#026194;-webkit-mask-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAA5JREFUeNpiYGBgAAgwAAAEAAGbA+oJAAAAAElFTkSuQmCC);" onclick="basejs.app.toggleLayoutShift({ direction: 'left' });" title="Alerts">
+                            <div class="flex cover justify-center align-items-center border-box">
+                                <div class="fa-solid fa-bell font-xxlg white"></div>
+                            </div>
+                        </div>
+                    </div>
+            </header>
+            <main #body_interior class="site-body-container flex-item-95-p anim-slide-left-fade-in" style="--slide-x-start:25%;--slide-x-end:0%;">
+                <div class="site-body cover flex-column cover-height no-padding" style="height:100%;min-height:100%;background-image:url('assets/images/site-page-background-green.svg');background-position: bottom center;background-size:cover;background-repeat:no-repeat;background-color: transparent;">
+                    <router-outlet #router_admin_interior></router-outlet>
+                </div>
+            </main>
+            <footer class="site-footer flex-item-2p5-p rule-top hide" style="background-color:var(--basecss-primary-color);">
+                <div class="site-footer-title-container flex-item-50-p">
+                    <div class="site-footer-title white">
+                        Copyright {{ _dateInfo.year }}
+                    </div>
+                </div>
+                <div class="site-footer-nav-container flex-item-50-p">
+                    <div class="site-footer-nav flex-row hide">
+                        <div class="flex-item-4 hover-background-color" style="--hover-background-color:#3a99f1;">
+                            <a routerLink="about" class="site-link" style="color:#0f4679;">about</a>
+                        </div>
+                        <div class="flex-item-4 hover-background-color" style="--hover-background-color:#3a99f1;">
+                            <a class="site-link" style="color:#0f4679;">news</a>
+                        </div>
+                        <div class="flex-item-4 hover-background-color" style="--hover-background-color:#3a99f1;">
+                            <a class="site-link" style="color:#0f4679;">privacy</a>
+                        </div>
+                        <div class="flex-item-4 hover-background-color" style="--hover-background-color:#3a99f1;">
+                            <a class="site-link" style="color:#0f4679;">more</a>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </div>
+    </div>
+</ng-template>

@@ -1,0 +1,330 @@
+<dialog-generic></dialog-generic>
+<badge-saving></badge-saving>
+<stage-animation animationCssClass="fa-solid fa-circle-check green" [scrollSource]="_document.getElementsByClassName('site-layout-shift')[0]"></stage-animation>
+
+<div class="inline-block cover">
+    <div class="flex flex-row cover justify-center">
+        <div class="flex flex-column flex-item-10-pct hide-for-large-down">
+            &nbsp;
+        </div>
+        <div class="flex flex-column flex-item-80-pct">
+            
+            <div class="pf-vendor-form-container flex flex-column cover no-padding-for-medium-down">
+                <div class="pf-vendor-form flex flex-column cover overflow-auto">
+                    <form>
+                        <input #formW9File name="formW9File" type="file" class="cover-1x1" (change)="onFileSelected($event, 'W9')" />
+                        <input #formSupplierCodeOfConductFile name="formSupplierCodeOfConductFile" type="file" class="cover-1x1" (change)="onFileSelected($event, 'SUPPLIER_CODE_OF_CONDUCT')" />
+                      </form>
+                    <form>
+                        <div class="form-content justify-center">
+                            <div class="form-header">
+                                <div class="flex flow-row flex-flow-column-for-medium-down cover align-items-center justify-center gap-md-for-medium-down">
+                                    <span class="fa-solid fa-clipboard-check font-xxxxlg rotate" style="color:#0081c9;--rotate:-10deg;">&nbsp;</span>
+                                    <span class="bold font-xxlg grey-555">Vendor&nbsp;Registration</span>
+                                </div>
+                            </div>
+                            <div class="form-body" style="max-width:50em;">
+                                <div class="flex flow-column gap-sm cover-width" style="border-bottom-width:1px;border-bottom-style:dashed;border-bottom-color:#969696;">
+                                    <div class="text-center">
+                                        <span class="font-lg bold black">Pick properties</span>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="flex flow-row flex-column-for-large-down cover-width justify-center gap-xsm">
+                                            <div [ngClass]="property.cssClass + ' padding-sm hover-border border border-round-sm'" [title]="property.name" style="--hover-border-style:dashed;--hover-border-color:#0081c9;--hover-border-width:4px;--hover-border-duration:0s;border-color:transparent;border-width:4px;" *ngFor="let property of _properties">
+                                                <div class="flex flow-column cover justify-flex-end clickable" style="min-width:10em;" (click)="selectProperty(property)">
+                                                    <div class="flex-item-95-pct">
+                                                        <img [src]="property.image" style="max-width:9em;" />
+                                                    </div>
+                                                    <div class="flex-item-5-pct">
+                                                        <input class="clickable" type="checkbox" [checked]="property.selected">
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br />
+                                <div class="input-group cover-width align-items-center-for-large-up">
+                                    <div class="form-label flex-item-20-pct">Vendor name</div>
+                                    <input validator [validatorRequired]="true" [validatorShowSuccess]="true" type="text" class="flex-item-80-pct" name="vendorName" [(ngModel)]="_workingForm.vendorName" />
+                                </div>
+                                <div class="padding-tb-lg italic">
+                                    Remittance Address:
+                                </div>
+                                <div class="input-group cover-width align-items-center-for-large-up">
+                                    <div class="form-label flex-item-20-pct">Address 1</div>
+                                    <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" name="vendorAddress1" [(ngModel)]="_workingForm.vendorAddress1" />
+                                </div>
+                                <div class="input-group cover-width align-items-center-for-large-up">
+                                    <div class="form-label flex-item-20-pct">Address 2</div>
+                                    <input validator [validatorRequired]="false" type="text" class="flex-item-80-pct" name="vendorAddress2" [(ngModel)]="_workingForm.vendorAddress2" />
+                                </div>
+                                <div class="input-group cover-width align-items-center-for-large-up">
+                                    <div class="form-label flex-item-20-pct">City</div>
+                                    <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" style="max-width:50%;" name="vendorCity" [(ngModel)]="_workingForm.vendorCity" />
+                                </div>
+                                <div class="input-group cover-width align-items-center-for-large-up">
+                                    <div class="form-label flex-item-20-pct">State</div>
+                                    <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" style="max-width:50%;" name="vendorState" [(ngModel)]="_workingForm.vendorStateProvince" />
+                                </div>
+                                <div class="input-group cover-width align-items-center-for-large-up">
+                                    <div class="form-label flex-item-20-pct">Postal Code</div>
+                                    <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" style="max-width:50%;" name="vendorPostalCode" [(ngModel)]="_workingForm.vendorPostalCode" />
+                                </div>
+                                <div class="input-group cover-width align-items-center-for-large-up">
+                                    <div class="form-label flex-item-20-pct">Country</div>
+                                    <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" style="max-width:50%;" name="vendorCountryCode" [(ngModel)]="_workingForm.vendorCountryCode" maxlength="2" />
+                                </div>
+                                <div class="form-section">
+                                    <div class="margin-tb-md">
+                                        <span><span class="fa-solid fa-person-circle-question font-lg grey-555">&nbsp;&nbsp;</span>Which person are you working with at Prince?</span>
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">First Name</div>
+                                        <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" name="workingWithFirstName" [(ngModel)]="_workingForm.workingWithFirstName" />
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">Last Name</div>
+                                        <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" name="workingWithLastName" [(ngModel)]="_workingForm.workingWithLastName" />
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">Email</div>
+                                        <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" style="max-width:60%;" name="workingWithEmailAddress" [(ngModel)]="_workingForm.workingWithEmailAddress" />
+                                    </div>
+                                </div>
+                                <div class="form-section">
+                                    <div class="margin-tb-md">
+                                        <span><span class="fa-solid fa-user-check font-lg grey-555">&nbsp;&nbsp;</span>Who's filling out this form?</span>
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">First Name</div>
+                                        <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" name="ceoFirstName" [(ngModel)]="_workingForm.submitterFirstName" />
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">Last Name</div>
+                                        <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" name="ceoLastName" [(ngModel)]="_workingForm.submitterLastName" />
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">Title</div>
+                                        <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" name="ceoTitle" [(ngModel)]="_workingForm.submitterTitle" placeholder="e.g. Controller" />
+                                    </div>
+                                </div>
+                                <div class="form-section border-round-md">
+                                    <div class="margin-tb-md">
+                                        <span><span class="fa-solid fa-user font-lg grey-555">&nbsp;&nbsp;</span>Billing Contact</span>
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">First Name</div>
+                                        <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" name="billContactFirstName" [(ngModel)]="_workingForm.billContactFirstName" />
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">Last Name</div>
+                                        <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" name="billContactLastName" [(ngModel)]="_workingForm.billContactLastName" />
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">Department</div>
+                                        <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" name="billContactDepartment" [(ngModel)]="_workingForm.billContactDepartment" />
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">Email</div>
+                                        <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" style="max-width:60%;" name="billContactEmailAddress" [(ngModel)]="_workingForm.billContactEmailAddress" />
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">Phone</div>
+                                        <input validator [validatorRequired]="true" validatorFormatGuide="nnn-nnn-nnnn" type="text" class="flex-item-80-pct" style="max-width:50%;" name="billContactPhone" [(ngModel)]="_workingForm.billContactPhone" />
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">Fax</div>
+                                        <input validator [validatorRequired]="false" validatorFormatGuide="nnn-nnn-nnnn" type="text" class="flex-item-80-pct" style="max-width:50%;" name="billContactFax" [(ngModel)]="_workingForm.billContactFax" />
+                                    </div>
+                                </div>
+                                <div class="form-section">
+                                    <div class="margin-tb-md">
+                                        <span><span class="fa-solid fa-user-tie font-lg grey-555">&nbsp;&nbsp;</span>CEO / President Info</span>
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">First Name</div>
+                                        <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" name="ceoFirstName" [(ngModel)]="_workingForm.ceoFirstName" />
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">Last Name</div>
+                                        <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" name="ceoLastName" [(ngModel)]="_workingForm.ceoLastName" />
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">Title</div>
+                                        <input validator [validatorRequired]="true" type="text" class="flex-item-80-pct" name="ceoTitle" [(ngModel)]="_workingForm.ceoTitle" placeholder="e.g. President" />
+                                    </div>
+                                </div>
+                                <br /><br />
+                                <mat-expansion-panel class="-no-shadow">
+                                    <mat-expansion-panel-header style="padding:1em;">
+                                      <mat-panel-title>
+                                        <span class="font-lg"><span class="fa-solid fa-hotel">&nbsp;&nbsp;</span>Company headquarters (main office) address different than above?</span>
+                                      </mat-panel-title>
+                                    </mat-expansion-panel-header>
+                                    
+                                    <div class="mat-expansion-panel-body no-padding">
+                                        <div class="form-section cover">
+                                            <div class="margin-tb-md">
+                                                <span>Headquarters Address</span>
+                                            </div>
+                                            <div class="input-group cover-width align-items-center-for-large-up">
+                                                <div class="form-label flex-item-20-pct">Address 1</div>
+                                                <input type="text" class="flex-item-80-pct" name="hqAddress1" [(ngModel)]="_workingForm.hqAddress1" />
+                                            </div>
+                                            <div class="input-group cover-width align-items-center-for-large-up">
+                                                <div class="form-label flex-item-20-pct">Address 2</div>
+                                                <input type="text" class="flex-item-80-pct" name="hqAddress2" [(ngModel)]="_workingForm.hqAddress2" />
+                                            </div>
+                                            <div class="input-group cover-width align-items-center-for-large-up">
+                                                <div class="form-label flex-item-20-pct">City</div>
+                                                <input type="text" class="flex-item-80-pct" style="max-width:50%;" name="hqCity" [(ngModel)]="_workingForm.hqCity" />
+                                            </div>
+                                            <div class="input-group cover-width align-items-center-for-large-up">
+                                                <div class="form-label flex-item-20-pct">State</div>
+                                                <input type="text" class="flex-item-80-pct" style="max-width:50%;" name="hqState" [(ngModel)]="_workingForm.hqStateProvince" />
+                                            </div>
+                                            <div class="input-group cover-width align-items-center-for-large-up">
+                                                <div class="form-label flex-item-20-pct">Postal Code</div>
+                                                <input type="text" class="flex-item-80-pct" style="max-width:50%;" name="hqPostalCode" [(ngModel)]="_workingForm.hqPostalCode" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </mat-expansion-panel>
+                                <br />
+                                <mat-expansion-panel class="margin-tb-xlg -no-shadow">
+                                    <mat-expansion-panel-header style="padding:1em;">
+                                      <mat-panel-title>
+                                        <span class="font-lg"><span class="fa-solid fa-user font-lg black">&nbsp;&nbsp;</span>Is there a sales contact you'd like to enter?</span>
+                                      </mat-panel-title>
+                                    </mat-expansion-panel-header>
+                                    
+                                    <div class="mat-expansion-panel-body no-padding">
+                                        <div class="form-section cover">
+                                            <div class="margin-tb-md">
+                                                <span>Sales Contact</span>
+                                            </div>
+                                            <div class="input-group cover-width align-items-center-for-large-up">
+                                                <div class="form-label flex-item-20-pct">First Name</div>
+                                                <input type="text" class="flex-item-80-pct" name="salesContactFirstName" [(ngModel)]="_workingForm.salesContactFirstName" />
+                                            </div>
+                                            <div class="input-group cover-width align-items-center-for-large-up">
+                                                <div class="form-label flex-item-20-pct">Last Name</div>
+                                                <input type="text" class="flex-item-80-pct" name="salesContactLastName" [(ngModel)]="_workingForm.salesContactLastName" />
+                                            </div>
+                                            <div class="input-group cover-width align-items-center-for-large-up">
+                                                <div class="form-label flex-item-20-pct">Department</div>
+                                                <input type="text" class="flex-item-80-pct" name="salesContactDepartment" [(ngModel)]="_workingForm.salesContactDepartment" />
+                                            </div>
+                                            <div class="input-group cover-width align-items-center-for-large-up">
+                                                <div class="form-label flex-item-20-pct">Email</div>
+                                                <input type="text" class="flex-item-80-pct" style="max-width:60%;" name="salesContactEmailAddress" [(ngModel)]="_workingForm.salesContactEmailAddress" />
+                                            </div>
+                                            <div class="input-group cover-width align-items-center-for-large-up">
+                                                <div class="form-label flex-item-20-pct">Phone</div>
+                                                <input type="text" validator validatorFormatGuide="nnn-nnn-nnnn" class="flex-item-80-pct" style="max-width:50%;" name="salesContactPhone" [(ngModel)]="_workingForm.salesContactPhone" />
+                                            </div>
+                                            <div class="input-group cover-width align-items-center-for-large-up">
+                                                <div class="form-label flex-item-20-pct">Fax</div>
+                                                <input type="text" validator validatorFormatGuide="nnn-nnn-nnnn" class="flex-item-80-pct" style="max-width:50%;" name="salesContactFax" [(ngModel)]="_workingForm.salesContactFax" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </mat-expansion-panel>
+                                <div class="input-group cover-width margin-tb-lg">
+                                    <div class="flex-item-60-pct">
+                                        <span class="font-lg bold">Is a form 1099 required?</span>
+                                    </div>
+                                    <div class="flex flow-row gap-sm font-xlg align-items-center">
+                                        <input validator validatorGroup="form1099" [validatorRequired]="true" [validatorShowFail]="false" type="radio" class="flex-item-40-pct center clickable cover-25x25" value="yes" name="form1099Required" [(ngModel)]="_workingForm.is1099Required" /><span>&nbsp;Yes</span>
+                                        <input validator validatorGroup="form1099" [validatorRequired]="true" type="radio" class="flex-item-40-pct center clickable cover-25x25" value="no" name="form1099Required" [(ngModel)]="_workingForm.is1099Required" /><span>&nbsp;No</span>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="cover-width-80-pct red line-height-1 italic" __ngIf="_workingForm.is1099Required">
+                                        (Depending on your business type, we may be required to report income on a form 1099. Please indicate whether you require a form 1099.)
+                                    </div>
+                                </div>
+                                <div class="form-section gap-sm" [style]="'transition-property:all;' + (_workingForm.w9Attached ? 'background-color:#34933422;border-style:dashed;border-width:4px;border-color:#349334;' : 'background-color:#ff000022;border-style:dashed;border-width:4px;border-color:#ff000099;')">
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct">Federal Tax ID</div>
+                                        <input validator validatorGroup="taxId" [validatorRequired]="true" validatorFormatGuide="nn-nnnnnnn" [validatorShowSuccess]="true" type="text" class="flex-item-80-pct" name="taxIdFederal" [(ngModel)]="_workingForm.taxIdFederal" placeholder="" />
+                                    </div>
+                                    <div class="input-group cover-width align-items-center-for-large-up">
+                                        <div class="form-label flex-item-20-pct"><span class="italic">OR:</span> SSN</div>
+                                        <input validator validatorGroup="taxId" [validatorRequired]="true" validatorFormatGuide="nnn-nn-nnnn" [validatorShowSuccess]="true" type="text" class="flex-item-80-pct" name="taxIdSsn" [(ngModel)]="_workingForm.taxIdSsn" placeholder="if sole-proprieter" />
+                                    </div>
+                                    <div class="input-group cover-width align-items-center justify-center">
+                                        <div *ngIf="!_workingForm.w9Attached" class="form-label flex-item-2 no-wrap centered"><div class="fa-solid fa-circle-exclamation font-lg red">&nbsp;</div><div class="button" style="padding:0.5em 0.75em;" (click)="selectW9Form()"><span class="fa-solid fa-paperclip">&nbsp;&nbsp;</span>Attach the W-9</div></div>
+                                        <div *ngIf="_workingForm.w9Attached" class="form-label flex-item-2 no-wrap centered"><div class="fa-solid fa-circle-check font-lg green">&nbsp;</div><div class="button bg-green" style="padding:0.5em 0.75em;" (click)="selectW9Form()"><span class="fa-solid fa-paperclip">&nbsp;&nbsp;</span>W-9 ATTACHED</div></div>
+                                    </div>
+                                </div>
+                                <div class="form-section gap-sm" [style]="'transition-property:all;' + (_workingForm.codeOfConductCompleted ? 'background-color:#34933422;border-style:dashed;border-width:4px;border-color:#349334;' : 'background-color:#ff000022;border-style:dashed;border-width:4px;border-color:#ff000099;')" *ngIf="readyForCodeOfConduct()">
+                                    <div id="ds-clickwrap"></div>
+                                    <div class="input-group cover-width-60-pct center align-items-center justify-center">
+                                        <div *ngIf="!_workingForm.codeOfConductCompleted" class="form-label flex-item-1 no-wrap centered"><div class="fa-solid fa-circle-exclamation font-lg red">&nbsp;</div><div class="button" style="padding:0.5em 0.75em;" (click)="openCodeOfConduct()"><span class="fa-solid fa-pencil">&nbsp;&nbsp;</span><span class=" font-md-for-small-down">Sign Code of Conduct</span></div></div>
+                                        <div *ngIf="_workingForm.codeOfConductCompleted" class="form-label flex-item-1 no-wrap centered"><div class="fa-solid fa-circle-check font-lg green">&nbsp;</div><div class="button bg-green" style="padding:0.5em 0.75em;"><span class="fa-solid fa-pencil">&nbsp;&nbsp;</span><span class=" font-md-for-small-down">Code of Conduct Signed</span></div></div>
+                                    </div>
+                                </div>
+                                <div class="input-group cover-width margin-tb-lg">
+                                    <div class="flex-item-60-pct"><span class="font-lg bold">Registered to do business in Hawaii?</span></div>
+                                    <input type="checkbox" class="cover-25x25 flex-item-40-pct center clickable" name="registeredBusinessHawaii" [(ngModel)]="_workingForm.registeredBusinessHawaii" />
+                                </div>
+                                <div class="input-group cover-width margin-tb-lg" *ngIf="_workingForm.registeredBusinessHawaii">
+                                    <div class="flex flex-item-60-pct gap-xsm"><span class="fa-solid fa-arrow-turn-up rotate line-height-1 font-lg" style="--rotate:90deg;">&nbsp;&nbsp;&nbsp;</span><span class="font-lg bold">Enter your Hawaii GE Number</span></div>
+                                    <input validator validatorFormatGuide="GE-nnn-nnn-nnnn-nn" [validatorShowSuccess]="true" type="text" class="flex-item-80-pct" name="taxId" [(ngModel)]="_workingForm.hawaiiGeNumber" />
+                                </div>
+                                <div class="input-group cover-width margin-tb-lg">
+                                    <div class="flex-item-60-pct"><span class="font-lg bold">We are a local business based in the state of Hawaii</span></div>
+                                    <input type="checkbox" class="cover-25x25 flex-item-40-pct center clickable" name="weAreLocalBusinessHawaii" [(ngModel)]="_workingForm.weAreLocalBusinessHawaii" />
+                                </div>
+                                <div class="input-group cover-width margin-tb-lg" *ngIf="_workingForm.weAreLocalBusinessHawaii">
+                                    <div class="flex flex-item-60-pct gap-sm"><span class="fa-solid fa-arrow-turn-up rotate line-height-1 font-lg" style="--rotate:90deg;">&nbsp;&nbsp;&nbsp;</span><span class="font-lg bold">Select your county</span></div>
+                                    <div class="cover-width padding-md border bg-fff">
+                                        <mat-select [(ngModel)]="_workingForm.hawaiiCounty">
+                                            <mat-option *ngFor="let county of _hawaiiCounties | keyvalue" [value]="county.value">
+                                                {{ $any(county.value).name }}
+                                            </mat-option>
+                                        </mat-select>
+                                    </div>
+                                </div>
+                                <div class="form-section">
+                                    <div class="margin-tb-md">
+                                        <span><span class="fa-solid fa-list-check font-lg grey-555">&nbsp;&nbsp;</span>Last items!</span>
+                                    </div>
+                                    <div class="input-group cover-width align-items-flex-end">
+                                        <div class="form-label flex-item-80-pct" style="line-height:1.25em;">We have an organizational philosophy to support environmental conservation:</div>
+                                        <input type="checkbox" class="cover-25x25 flex-item-20-pct center clickable" name="supportEnvironmentalConservation" [(ngModel)]="_workingForm.supportEnvironmentalConservation" />
+                                    </div>
+                                    <hr class="cover-width" style="border-bottom-width:1px;border-bottom-style:dashed;border-bottom-color:#000;" />
+                                    <div class="input-group cover-width align-items-flex-end">
+                                        <div class="form-label flex-item-80-pct" style="line-height:1.25em;">We adhere to all laws within the State of Hawaii regarding the environment as it pertains to the operation of our business:</div>
+                                        <input type="checkbox" class="cover-25x25 flex-item-20-pct center clickable" name="adhereHawaiiEnvironmentLaws" [(ngModel)]="_workingForm.adhereHawaiiEnvironmentLaws" />
+                                    </div>
+                                    <hr class="cover-width" style="border-bottom-width:1px;border-bottom-style:dashed;border-bottom-color:#000;" />
+                                    <div class="input-group cover-width align-items-flex-end">
+                                        <div class="form-label flex-item-80-pct" style="line-height:1.25em;">We adhere to the Supplier Code of Conduct Policy:</div>
+                                        <input type="checkbox" class="cover-25x25 flex-item-20-pct center clickable" name="adhereToSupplierCodeConductPolicy" [(ngModel)]="_workingForm.adhereToSupplierCodeConductPolicy" />
+                                    </div>
+                                </div>
+                                <div class="flex flow-row cover-width justify-flex-end">
+                                    <div class="button cover-width-for-medium-down" (click)="sendForm()"><span class="fa-regular fa-paper-plane">&nbsp;&nbsp;</span>SUBMIT</div>
+                                </div>
+                                <div class="padding-tb-lg text-center">
+                                    <span class="fa-solid fa-info-circle font-lg margin-lr-md"></span>
+                                    <span>Our payment terms are Net 30. Checks are sent out on a weekly basis.</span>
+                                </div>
+                            </div>
+                            <div class="form-footer">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+        <div class="flex flex-column flex-item-10-pct hide-for-large-down">
+            &nbsp;
+        </div>
+    </div>
+</div>

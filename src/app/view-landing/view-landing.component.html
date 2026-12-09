@@ -1,0 +1,43 @@
+<div class="flex-row flex-column-for-large-down cover">
+  <header class="flex-group flex-item-2 flex-item-10-pct-for-large-down justify-center align-items-center -shadowed-bottom-md-for-large-down" style="background-color:var(--basecss-primary-color);">
+    <div class="flex-column cover-width margin-tb-for-medium-up justify-center align-items-center" style="--margin-tb-for-large-up:2rem;">
+      <div class="site-logo flex-item-1 cover justify-center align-items-center">
+        <div class="flex-column flex-item-1 cover center text-center white padding-xlg align-items-center gap-lg gap-md-for-large-down justify-center">
+          <div class="relative flex-item-2 cover">
+            <div class="relative cover-width center border-round-lg margin-tb-xlg" style="z-index:2;max-width:25rem;">
+              <img src="https://www.kahalaresort.com/wp-content/uploads/Kahala-Logo.png" style="max-width:25rem;" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <div class="inline-flex flex-item-2 flex-item-90-p-for-large-down centered">
+    <div class="form-container padding-tb-xxlg">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <div class="form-layout">
+            <div class="form-header">
+                <span class="bold font-lg uppercase"></span>
+            </div>
+            <div class="form-body">
+                <div class="form-group cover-width">
+                    <div class="input-group-column overflow-visible justify-center" style="gap:1em;" *ngIf="this._appStateInfo.msalAccount">
+                      <div class="inline-block flex-item-1"><span class="bold font-xxxlg">Hello {{ (this._appStateInfo.msalAccount!['name'] ?? 'noname').split(' ')[0] }}!</span></div>
+                      <div routerLink="/dashboard" class="flex-item-1"  class="button">CONTINUE</div>
+                      <div class="flex-item-2 padding-md">
+                        <div class="relative bold font-md hover-underline clickable" (click)="logOut()"><span>Sign me out</span></div>
+                      </div>
+                    </div>
+                    <div class="input-group flex-item-1" style="gap:0.5em !important;" *ngIf="!this._appStateInfo.msalAccount">
+                      <div class="cover-width-for-large-down button" (click)="logIn()">SIGN IN</div>
+                    </div>
+                    <div *ngIf="loginStatus == 'LOGIN_FAILED'">
+                      Invalid login and/or password.
+                    </div>
+                </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+</div>
