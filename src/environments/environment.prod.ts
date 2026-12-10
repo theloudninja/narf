@@ -2,18 +2,14 @@ export const environment = {
   production: true,
 
   // FQDN
-  // apiUrl: 'https://prh-acg-webapps-webapi-1.westus.azurecontainer.io/api/',
-  // apiApiUrl: 'https://prh-acg-webapps-webapi-1.westus.azurecontainer.io/api/',
-  // apiServiceUrl: 'https://prh-acg-webapps-webapi-1.westus.azurecontainer.io/api/service/',
-
-  // CNAME
-  // apiUrl: 'https://prh-acg-webapps-webapi-1.princeresortshawaii.com/api/',
-  // apiApiUrl: 'https://prh-acg-webapps-webapi-1.princeresortshawaii.com/api/',
+  apiUrl: 'https://narfwebapi-e8bpb7g7b6a3a5du.westus2-01.azurewebsites.net/api/',
+  apiApiUrl: 'https://narfwebapi-e8bpb7g7b6a3a5du.westus2-01.azurewebsites.net/api/',
+  apiServiceUrl: 'https://narfwebapi-e8bpb7g7b6a3a5du.westus2-01.azurewebsites.net/api/service/',
 
   // Local
-  apiUrl: 'http://localhost:5455/api/',
-  apiApiUrl: 'http://localhost:5455/api/',
-  apiServiceUrl: 'http://localhost:5455/api/service/',
+  // apiUrl: 'http://localhost:5022/api/',
+  // apiApiUrl: 'http://localhost:5022/api/',
+  // apiServiceUrl: 'http://localhost:5022/api/service/',
 
   apiVersion: '2.0',
   pageLoginUrl: '/',
