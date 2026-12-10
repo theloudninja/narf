@@ -3,10 +3,6 @@ import { NgZone } from '@angular/core';
 
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
-import * as _moment from 'moment';
-
-const moment =  _moment;
-
 import { catchError, map, tap, finalize } from 'rxjs/operators';
 import { Observable, Subscription, of, pipe } from 'rxjs';
 import { HttpClient, HttpHeaders, HttpParams, HttpErrorResponse, HttpEventType } from '@angular/common/http';
