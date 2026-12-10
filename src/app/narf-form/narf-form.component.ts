@@ -180,7 +180,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
   };
 
   _companies: any = {
-    KHR: { id: '0D5496C0-7B1D-439F-9C76-F952C8472057', code: 'KHR', logoFilename: 'logo-khr.png' }
+    KRH: { id: '0D5496C0-7B1D-439F-9C76-F952C8472057', code: 'KRH', logoFilename: 'logo-khr.png' }
   };
 
   // _companies: any = {
@@ -358,7 +358,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
       this._resetForm();
       this._setFormMode('REQUEST_CREATE');
       this._workingRecord.accessRequestTypeCode = 'NEW';
-      this._workingRecord.companyCode = 'KHR';
+      this._workingRecord.companyCode = 'KRH';
       this.form.stateStatus = 'READY';
     });
 
@@ -774,7 +774,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
       if('name' in this._appStateInfo.msalAccount) {
         let name: string = this._appStateInfo.msalAccount.name || '';
         let parts = name.split(' ');
-        this._workingRecord.assignerId = this._appStateInfo.msalAccount.homeAccountId || '';
+        this._workingRecord.assignerId = this._appStateInfo.msalAccount.localAccountId || '';
         this._workingRecord.assignerFirstName = parts[0];
         this._workingRecord.assignerLastName = parts.length > 0 ? parts[1] : '';
       }

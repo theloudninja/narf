@@ -147,8 +147,8 @@ export class AppComponent implements OnInit, AfterContentInit {
                   this._appStateInfo.msalAccount = this.msalService.instance.getActiveAccount();
 
                   // DEBUG
-                  // console.debug('activeAccount (app.component: router.event)');
-                  // console.debug(this.msalService.instance.getActiveAccount());
+                  console.debug('activeAccount (app.component: router.event)');
+                  console.debug(this.msalService.instance.getActiveAccount(), this._appStateInfo);
 
                   var data = event.snapshot.data,
                       path = '',
