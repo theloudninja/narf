@@ -54,8 +54,8 @@ import { NarfFormComponent } from './narf-form/narf-form.component';
     // use the Azure portal to register your app and obtain a clientId (appId)!
     MsalModule.forRoot( new PublicClientApplication({ // MSAL Configuration
       auth: {
-          clientId: "e30f22b5-1297-4485-b9d8-23f4b285af85",
-          authority: "https://login.microsoftonline.com/49c15032-70a4-4e37-a529-38e3c3a2af40/",
+          clientId: "19be2724-d935-45c1-b30a-63fdf5688e05", // Application (client) ID from the app registration
+          authority: "https://login.microsoftonline.com/85d98756-8b50-419b-babb-6ef4526f2a3b/",
           //redirectUri: "https://" + window.location.hostname + ":4200/",
           //postLogoutRedirectUri: 'https://' + window.location.hostname + ':4200/'
           redirectUri: window.location.protocol + '//' + window.location.hostname + (environment.authUrlUsePort == true ? ':' + window.location.port : '' ) + environment.authUrlPath,

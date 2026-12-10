@@ -21,6 +21,6 @@ export const environment = {
   authUrlPath: '/auth/',
   authUrlUsePort: true,
   authUrlUseHttps: false,
-  msalScopes: ['api://da4a496c-657f-46b2-9146-aa9c84ea4517/PRHWebApi.Access'], // ['api://da4a496c-657f-46b2-9146-aa9c84ea4517/.default'],
-  storageId: 'it_storage'
+  msalScopes: ['api://b0d71b77-7693-4fa3-aaa7-26c1a53c500b/KHRWebAPI.Access'],
+  storageId: 'narf_storage'
 };

@@ -26,7 +26,7 @@ export const environment = {
   authUrlPath: '/auth/',
   authUrlUsePort: true,
   authUrlUseHttps: false,
-  msalScopes: ['api://00000000-0000-0000-0000-000000000000/KHRWebApi.Access'],
+  msalScopes: ['api://b0d71b77-7693-4fa3-aaa7-26c1a53c500b/KHRWebAPI.Access'],
   storageId: 'narf_storage'
 };
 
