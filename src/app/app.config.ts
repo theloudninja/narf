@@ -18,8 +18,8 @@ export function MSALInstanceFactory(): IPublicClientApplication {
   return new PublicClientApplication({
     auth: {
       clientId: env.msalConfig.CLIENT_ID,
-      authority: 'https://login.microsoftonline.com/' + env.msalConfig.TENANT_ID,
-      redirectUri: '/',
+      authority: 'https://login.microsoftonline.com/' + env.msalConfig.TENANT_ID + '/',
+      redirectUri: env.msalConfig.REDIRECT_URI,
     },
   });
 }
