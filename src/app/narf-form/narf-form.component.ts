@@ -1,22 +1,18 @@
-import { Component, Output, Input, Query, QueryList, OnInit, OnDestroy, AfterViewInit, EventEmitter, ElementRef, TemplateRef, Renderer2, ViewChild, ViewChildren } from '@angular/core';
+import { signal, WritableSignal, Component, Output, Input, Query, QueryList, OnInit, OnDestroy, AfterViewInit, EventEmitter, ElementRef, TemplateRef, Renderer2, ViewChild, ViewChildren } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { NgZone } from '@angular/core';
 
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { catchError, map, tap, finalize } from 'rxjs/operators';
 import { Observable, Subscription, of, pipe } from 'rxjs';
 import { HttpClient, HttpHeaders, HttpParams, HttpErrorResponse, HttpEventType } from '@angular/common/http';
-import { Router, ActivatedRoute, ActivationStart, UrlSerializer } from '@angular/router';
+import { Router, ActivatedRoute, ActivationStart, UrlSerializer, RouterModule } from '@angular/router';
 
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatChipEditedEvent, MatChipGrid, MatChipInputEvent, MatChipListbox, MatChipsModule } from '@angular/material/chips';
 
-import { EntityQueryInfo } from '../entity-query-info';
-import { ENTITY_INFO } from '../entity-info';
-
-import { AppStateInfo } from '../app-state-info';
-import { EventHubService } from '../event-hub.service';
-import { ApiService } from 'src/app/api.service';
+import { EntityQueryInfo } from '../entity';
 
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { MatRadioGroup, MatRadioButton } from '@angular/material/radio';
@@ -27,30 +23,51 @@ import { DialogGenericComponent, DialogInstance } from '../dialog-generic/dialog
 import { BadgeSavingComponent } from '../badge-saving/badge-saving.component';
 
 import { Uuid, Util, Device } from '../Util';
-import { StageAnimationComponent } from '../stage-animation/stage-animation.component';
 
 import { environment } from '../../environments/environment';
 import { MatSelect } from '@angular/material/select';
+import { MatOption } from '@angular/material/core';
+import { MatFormField } from '@angular/material/form-field';
+import { MatLabel } from '@angular/material/form-field';
+import { MatTooltip } from '@angular/material/tooltip';
+import { MatRadioModule } from '@angular/material/radio';
+import { MatDatepicker, MatDatepickerInput, MatDatepickerToggle } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatDialogContent, MatDialogActions, MatDialogClose } from '@angular/material/dialog';
+import { MatHeaderCell, MatHeaderCellDef, MatHeaderRowDef, MatRowDef, MatHeaderRow, MatFooterRow, MatRow, MatCell, MatTable, MatColumnDef, MatCellDef } from '@angular/material/table';
+import { MatSortHeader } from '@angular/material/sort';
+import { MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelContent, MatExpansionPanelTitle } from '@angular/material/expansion';
+import { MatCalendarCellClassFunction, MatDatepickerModule } from '@angular/material/datepicker';
+import { MatRippleModule } from '@angular/material/core';
 
-import {MatCalendarCellClassFunction, MatDatepickerModule} from '@angular/material/datepicker';
-import {MatInputModule} from '@angular/material/input';
-import {MatFormFieldModule} from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { NarfBaseComponent } from '../narf-base-component';
+import { NarfService } from '../service/narf.service';
+import { AuthenticationService } from '../auth';
+
+import { AutoTriggerDirective } from '../auto-trigger.directive';
+import { MatRippleHoverDirective } from '../mat-ripple-hover.directive';
 
 const today = new Date();
 const month = today.getMonth();
 const year = today.getFullYear();
 
+export class FormState {
+  mode: WritableSignal<string> = signal('');
+  modeIntent: string = '';
+  changeNameVisible: boolean = false;
+  stateStatus: string = 'UNKNOWN';
+  pendingCount: number = 0;
+};
+
 @Component({
   selector: 'app-narf-form',
+   imports: [CommonModule, RouterModule, MatInputModule, MatProgressSpinner, MatTooltip, MatDatepicker, MatDatepickerInput, MatDatepickerToggle, MatNativeDateModule, MatSelect, MatOption, MatFormField, MatFormFieldModule, MatRadioButton, MatRadioGroup, MatRadioModule, MatRippleHoverDirective, DialogGenericComponent, MatDialogContent, MatDialogActions, MatDialogClose, FormsModule, ReactiveFormsModule, MatSortHeader, MatHeaderCell, MatHeaderCellDef, MatHeaderRowDef, MatRowDef, MatHeaderRow, MatFooterRow, MatRow, MatCell, MatTable, MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelContent, MatExpansionPanelTitle, MatRippleModule, MatColumnDef, MatCellDef, MatLabel, AutoTriggerDirective],
   templateUrl: './narf-form.component.html',
   styleUrls: ['./narf-form.component.css']
 })
-export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
-
-  _window: any = window;
-  _document: any = document;
-  _environment: any = environment;
-  _appStateInfo: AppStateInfo;
+export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDestroy, AfterViewInit {
 
   onNewAccessRecordSubscription: Subscription;
   onSelectAccessRecordSubscription: Subscription;
@@ -81,9 +98,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
   @Output() onSelectAccessRecord: EventEmitter<any> = new EventEmitter<any>();
   @Output() onSelectTeamMember: EventEmitter<any> = new EventEmitter<any>();
 
-  @ViewChild(DialogGenericComponent, {static: true}) _dialog!: DialogGenericComponent;
   @ViewChild(BadgeSavingComponent, {static: true}) badgeSaving!: BadgeSavingComponent;
-  @ViewChild(StageAnimationComponent, {static: true}) stageAnimation!: StageAnimationComponent;
 
   @ViewChild('formContainer', {static: true}) formContainer!: ElementRef;
 
@@ -114,8 +129,6 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
     year: new Date().getFullYear().toString(),
     date: new Date()
   };
-
-  _httpOptions: any = { headers: new HttpHeaders( { 'Accept':'*/*', 'Content-Type':'application/json' } ) };
 
   _dialogInstanceTeamMember!: DialogInstance;
   _dialogInstanceAccessRecord!: DialogInstance;
@@ -156,8 +169,9 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   };
 
+  _searchTeamMembersResults: WritableSignal<any[]> = signal([]);
+  _searchAccessRecordsResults: WritableSignal<any[]> = signal([]);
 
-  _departments: any[] = [];
   _systemAccessOptions: any = {};
 
   // _emailDomainOptions: any = {
@@ -228,6 +242,8 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
     assigneePosition: { name: 'assigneePosition', displayName: 'Position', required: true, requiredFormat: false, regEx: '' },
     emailAddressDomain: { name: 'emailAddressDomain', displayName: 'Email Address @', required: false, requiredFormat: false, regEx: '' },
     emailAddressForward: { name: 'emailAddressForward', displayName: 'Email Address Forward', required: false, requiredFormat: false, regEx: '' },
+    emailGroupMembership: { name: 'emailGroupMembership', displayName: 'Email Group Membership', required: false, requiredFormat: false, regEx: '' },
+    sharePointFolders: { name: 'sharePointFolders', displayName: 'SharePoint Folders', required: false, requiredFormat: false, regEx: '' },
     voiceMailSetupTypeCode: { name: 'voiceMailSetupTypeCode', displayName: 'Voicemail Type', required: false, requiredFormat: false, regEx: '' },
     phoneExtensionNumber: { name: 'phoneExtensionNumber', displayName: 'Phone Extension #', required: false, requiredFormat: false, regEx: '' },
     phoneDisplayName: { name: 'phoneDisplayName', displayName: 'Phone Display Name', required: false, requiredFormat: false, regEx: '' },
@@ -272,6 +288,8 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
     assigneePosition: '',
     emailAddressDomain: '',
     emailAddressForward: '',
+    emailGroupMembership: '',
+    sharePointFolders: '',
     voiceMailSetupTypeCode: '',
     phoneExtensionNumber: '',
     phoneDisplayName: '',
@@ -321,15 +339,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
     }
   }
 
-  form: any = {};
-
-  formDefault: any = {
-    mode: '',
-    modeIntent: '',
-    changeNameVisible: false,
-    stateStatus: 'UNKNOWN',
-    pendingCount: 0
-  };
+  form: FormState = new FormState();
 
   objectId: string = '';
   objectSlug: string = '';
@@ -344,14 +354,19 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
 
   constructor(
     private _el: ElementRef,
-    public _apiService: ApiService,
-    private _router: Router,
-    public _renderer: Renderer2,
-    private _urlSerializer: UrlSerializer
+    protected formBuilder: FormBuilder,
+    protected route: ActivatedRoute,
+    private zone: NgZone,
+    protected override _router: Router,
+    protected override _renderer: Renderer2,
+    protected _snackbar: MatSnackBar,
+    protected override _narfService: NarfService,
+    protected _authenticationService: AuthenticationService,
+    protected _urlSerializer: UrlSerializer
   ) {
-    this._appStateInfo = new AppStateInfo();
+    super(new EntityQueryInfo('', {}), _router, _renderer, _snackbar, _narfService);
 
-    Object.assign(this.form, this.formDefault);
+    // Object.assign(this.form, this.formDefault);
 
     this.onNewAccessRecordSubscription = this.onNewAccessRecord.subscribe(() => {
       this.form.stateStatus = 'LOADING';
@@ -378,24 +393,24 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
 
 
     this.onBeforeLoadAccessRecordSubscription = this.onBeforeLoadAccessRecord.subscribe((record: any) => {
-      if(this.form.mode == 'RECORD_EDIT') {
+      if(this.form.mode() == 'RECORD_EDIT') {
         this._workingRecord.accessRequestTypeCode = '';
         this._workingRecord.startEffectiveDate = new Date();
         this._workingRecord.accessRecordId = '';
       }
-      else if (this.form.mode == 'REQUEST_CHANGE' || this.form.mode == 'REQUEST_DELETE') {
+      else if (this.form.mode() == 'REQUEST_CHANGE' || this.form.mode() == 'REQUEST_DELETE') {
 
-        if(this.form.mode == 'REQUEST_CHANGE') {
+        if(this.form.mode() == 'REQUEST_CHANGE') {
           this._workingRecord.accessRequestTypeCode = 'CHANGE';
         }
-        else if(this.form.mode == 'REQUEST_DELETE') {
+        else if(this.form.mode() == 'REQUEST_DELETE') {
           this._workingRecord.accessRequestTypeCode = 'DELETE';
         }
 
         this._workingRecord.startEffectiveDate = new Date();
         this._workingRecord.accessRecordId = '';
       }
-      else if(this.form.mode == 'REQUEST_CREATE') {
+      else if(this.form.mode() == 'REQUEST_CREATE') {
         this._workingRecord.accessRequestTypeCode = 'NEW';
         this._workingRecord.startEffectiveDate = new Date();
         this._workingRecord.accessRecordId = '';
@@ -422,7 +437,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
         }
       }
 
-      if(this.form.mode == 'RECORD_EDIT') {
+      if(this.form.mode() == 'RECORD_EDIT') {
         
         // get requests for our record
         this.getAccessRequests({ access_record_id: record.accessRecordId, state_status: 'OPEN' }).subscribe(result => {
@@ -512,13 +527,15 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
       console.debug('this.onAfterLoadAccessRecord: _loadedRecord:');
       console.debug(this._loadedRecord);
 
-      if (this.form.mode == 'REQUEST_CREATE' || this.form.mode == 'REQUEST_CHANGE' || this.form.mode == 'REQUEST_DELETE') {
+      if (this.form.mode() == 'REQUEST_CREATE' || this.form.mode() == 'REQUEST_CHANGE' || this.form.mode() == 'REQUEST_DELETE') {
         this._workingRecord.phoneExtensionNumber = '';
         this._workingRecord.phoneDisplayName = '';
         this._workingRecord.emailAddressDomain = '';
         this._workingRecord.emailAddressForward = '';
         this._workingRecord.voiceMailSetupTypeCode = '';
         this._workingRecord.additionalRequests = '';
+        this._workingRecord.emailGroupMembership = '';
+        this._workingRecord.sharePointFolders = '';
         
         // for(let optionId in this._workingRecord.systemAccessOptions) {
         //   let opt: any = this._workingRecord.systemAccessOptions[optionId];
@@ -588,12 +605,12 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
       if(type == 'RECORD_EDIT') {
         
       }
-      else if (this.form.mode == 'REQUEST_CHANGE' || this.form.mode == 'REQUEST_DELETE') {
+      else if (this.form.mode() == 'REQUEST_CHANGE' || this.form.mode() == 'REQUEST_DELETE') {
         if (Device.isMobile()) {
           // prh.scrollTo('#narf_team_member_lookup_container');
         }
       }
-      else if(this.form.mode == 'REQUEST_CREATE') {
+      else if(this.form.mode() == 'REQUEST_CREATE') {
         if (Device.isMobile()) {
           // Util.scrollTo('#narf_body_container');
         }
@@ -605,11 +622,13 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
     });
   }
 
-  ngOnInit(): void {
+  override ngOnInit(): void {
+    super.ngOnInit();
     this._init();
   }
 
-  ngOnDestroy(): void {
+  override ngOnDestroy(): void {
+    super.ngOnDestroy();
     this.onNewAccessRecordSubscription.unsubscribe();
     this.onSelectAccessRecordSubscription.unsubscribe();
     this.onSelectTeamMemberSubscription.unsubscribe();
@@ -687,7 +706,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
 
   _initPending(): void {
     setTimeout(()=> {
-      if(this._appStateInfo.astat.canWrite) {
+      if(this.activeUser.astat.canWrite) {
         this._refreshPendingAlert();
       }
       else {
@@ -697,22 +716,23 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   canRead(): boolean {
-    return this._appStateInfo.astat.canRead == 'true';
+    return this.activeUser.astat.canRead == 'true';
   }
 
   canWrite(): boolean {
-    return this._appStateInfo.astat.canWrite == 'true';
+    return this.activeUser.astat.canWrite == 'true';
   }
 
   canSearch(): boolean {
-    return this._appStateInfo.astat.canSearch == 'true';
+    return this.activeUser.astat.canSearch == 'true';
   }
 
   canReview(): boolean {
-    return this._appStateInfo.astat.canReview == 'true';
+    return this.activeUser.astat.canReview == 'true';
   }
 
-  ngAfterViewInit(): void {
+  override ngAfterViewInit(): void {
+    super.ngAfterViewInit();
     // DEBUG
     // console.debug('msal:');
     // console.debug(this._appStateInfo.msalAccount);
@@ -749,6 +769,9 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
 
   _resetFormFields(): void {
     let m:any = null;
+    let msalAccount: any = this.appState.state.session['msalAccount'] || null;
+
+    msalAccount = JSON.parse(msalAccount);
 
     this.form.changeNameVisible = false;
 
@@ -770,11 +793,11 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
       this._workingRecord.systemAccessOptions[option.systemAccessOptionId]['visible'] = false;
     }
 
-    if(this._appStateInfo.msalAccount) {
-      if('name' in this._appStateInfo.msalAccount) {
-        let name: string = this._appStateInfo.msalAccount.name || '';
+    if(msalAccount) {
+      if('name' in msalAccount) {
+        let name: string = msalAccount.name || '';
         let parts = name.split(' ');
-        this._workingRecord.assignerId = this._appStateInfo.msalAccount.localAccountId || '';
+        this._workingRecord.assignerId = msalAccount.localAccountId || '';
         this._workingRecord.assignerFirstName = parts[0];
         this._workingRecord.assignerLastName = parts.length > 0 ? parts[1] : '';
       }
@@ -786,7 +809,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
   }
 
   _applyUI(): void {
-    if(this.form.mode.indexOf('RECORD_') == 0) {
+    if(this.form.mode().indexOf('RECORD_') == 0) {
       if(this._workingRecord.stateStatusCode in this._stateStatuses) {
         this.formContainer.nativeElement.style.backgroundColor = this._stateStatuses[this._workingRecord.stateStatusCode].backgroundColor;
       }
@@ -820,10 +843,10 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
   // form mode should be set after obtaining data for a record; or resetting the form
   _setFormMode(type: string = ''): void {
     if(type!=='') {
-      this.form.mode = type;
+      this.form.mode.set(type);
     }
     else {
-      this.form.mode = this.form.modeIntent;
+      this.form.mode.set(this.form.modeIntent);
     }
     
     this.onChangeFormMode.emit(type);
@@ -884,7 +907,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
       }
     }
     else {
-      if(this.form.mode == 'REQUEST_CREATE') {
+      if(this.form.mode() == 'REQUEST_CREATE') {
         for(let j:number = 0; j < document.styleSheets[this._workingRecord['cssSheetIndex']].cssRules.length; j++) {
           document.styleSheets[this._workingRecord['cssSheetIndex']].deleteRule(j)
         }
@@ -916,7 +939,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
 
   getAccessRequestCssClassList(objectType: string, objectId: string): string {
 
-    if(this.form.mode == 'REQUEST_CREATE') {
+    if(this.form.mode() == 'REQUEST_CREATE') {
       return '';
     }
 
@@ -1015,12 +1038,14 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
         };
 
         self._searches.accessRecords.results = [];
+        self._searchTeamMembersResults.set([]);
 
         self._showModal();
 
-        self._apiService.getRaw(environment.apiApiUrl + 'narf/getaccessrecord?' + queryString, {}, callbackError).subscribe(resp => {
+        self._narfService.getRaw(environment.apiConfig.narfApiUri + 'narf/getaccessrecord?' + queryString, {}, callbackError).subscribe(resp => {
           console.debug(resp);
           self._searches.teamMembers.results = resp;
+          self._searchTeamMembersResults.set(resp);
 
           observer.next(resp);
 
@@ -1044,7 +1069,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
         });
       };
 
-      this._apiService.getRaw(environment.apiApiUrl + 'narf/getdepartment', { headers: new HttpHeaders( { 'Authorization': 'Bearer ' + self._appStateInfo.accessToken, 'Content-Type': 'application/json' } ) }, callbackError).subscribe((resp) => {
+      this._narfService.getRaw(environment.apiConfig.narfApiUri + 'narf/getdepartment', { headers: new HttpHeaders( { 'Authorization': 'Bearer ' + self._appState.userContext.accessToken, 'Content-Type': 'application/json' } ) }, callbackError).subscribe((resp) => {
         if(resp) {
           setTimeout(()=> {
             console.debug('Departments:');
@@ -1076,7 +1101,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
         });
       };
 
-      this._apiService.getRaw(environment.apiApiUrl + 'narf/getsystemaccessoptions?' + queryString, { headers: new HttpHeaders( { 'Authorization': 'Bearer ' + self._appStateInfo.accessToken, 'Content-Type': 'application/json' } ) }, callbackError).subscribe((resp) => {
+      this._narfService.getRaw(environment.apiConfig.narfApiUri + 'narf/getsystemaccessoptions?' + queryString, { headers: new HttpHeaders( { 'Authorization': 'Bearer ' + self._appState.userContext.accessToken, 'Content-Type': 'application/json' } ) }, callbackError).subscribe((resp) => {
         if(resp) {
           setTimeout(()=> {
             console.debug('System Access Options:');
@@ -1109,7 +1134,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
         });
       };
 
-      this._apiService.getRaw(environment.apiApiUrl + 'narf/getaccessrequest?' + queryString, { headers: new HttpHeaders( { 'Authorization': 'Bearer ' + self._appStateInfo.accessToken, 'Content-Type': 'application/json' } ) }, callbackError).subscribe((resp) => {
+      this._narfService.getRaw(environment.apiConfig.narfApiUri + 'narf/getaccessrequest?' + queryString, { headers: new HttpHeaders( { 'Authorization': 'Bearer ' + self._appState.userContext.accessToken, 'Content-Type': 'application/json' } ) }, callbackError).subscribe((resp) => {
         if(resp) {
           setTimeout(()=> {
             console.debug('Access Requests:');
@@ -1142,12 +1167,15 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
       };
 
       self._searches.accessRecords.results = [];
+      self._searchAccessRecordsResults.set([]);
 
       self._showModal();
 
-      self._apiService.getRaw(environment.apiApiUrl + 'narf/getaccessrecord?' + queryString, {}, callbackError).subscribe(resp => {
+      self._narfService.getRaw(environment.apiConfig.narfApiUri + 'narf/getaccessrecord?' + queryString, {}, callbackError).subscribe(resp => {
         console.debug(resp);
         self._searches.accessRecords.results = resp;
+        self._searchAccessRecordsResults.set(resp);
+
         setTimeout(()=> {
           self._hideModal();
         }, 2000);
@@ -1234,28 +1262,29 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
     });
   }
 
-  protected _initHttpOptions(): any {
-        this._httpOptions = { headers: new HttpHeaders({ 
-            'Accept':'*/*', 
-            'Content-Type':'application/json',  
-            'Authorization': 'Bearer ' + this._appStateInfo.accessToken} 
-        )};
+  // protected _initHttpOptions(): any {
+  //       this._httpOptions = { headers: new HttpHeaders({ 
+  //           'Accept':'*/*', 
+  //           'Content-Type':'application/json',  
+  //           'Authorization': 'Bearer ' + this._appState.userContext.accessToken} 
+  //       )};
 
-        //this._options = { headers: new HttpHeaders( { 'Accept':'*/*', 'Content-Type':'application/json' } ) };
+  //       //this._options = { headers: new HttpHeaders( { 'Accept':'*/*', 'Content-Type':'application/json' } ) };
 
-        // let language = this.storage['language'];
+  //       // let language = this.storage['language'];
 
-        // if(language && language != '') {
-        //     this._httpOptions.headers = this._httpOptions.headers.set('Accept-Language', language);
-        //     this._httpOptions.headers = this._httpOptions.headers.set('Content-Language', language);
-        // }
+  //       // if(language && language != '') {
+  //       //     this._httpOptions.headers = this._httpOptions.headers.set('Accept-Language', language);
+  //       //     this._httpOptions.headers = this._httpOptions.headers.set('Content-Language', language);
+  //       // }
 
-        return this._httpOptions;
-    }
+  //       return this._httpOptions;
+  //   }
 
   resetPage(): void {
     this._resetForm();
-    Object.assign(this.form, this.formDefault);
+    // Object.assign(this.form, this.formDefault);
+    this.form = new FormState();
   }
 
   selectNewAccessRecord(): void {
@@ -1283,7 +1312,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
 
     self._showModal();
 
-    self._apiService.getRaw(environment.apiApiUrl + 'narf/getaccessrecord?access_record_id=' + record.accessRecordId, {}, callbackError).subscribe(resp => {
+    self._narfService.getRaw(environment.apiConfig.narfApiUri + 'narf/getaccessrecord?access_record_id=' + record.accessRecordId, {}, callbackError).subscribe(resp => {
       console.debug(resp);
       setTimeout(()=> {
         self._hideModal();
@@ -1329,7 +1358,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
 
     self._showModal();
 
-    self._apiService.getRaw(environment.apiApiUrl + 'narf/getaccessrecord?access_record_id=' + record.accessRecordId, {}, callbackError).subscribe(resp => {
+    self._narfService.getRaw(environment.apiConfig.narfApiUri + 'narf/getaccessrecord?access_record_id=' + record.accessRecordId, {}, callbackError).subscribe(resp => {
       console.debug(resp);
       setTimeout(()=> {
         self._hideModal();
@@ -1473,17 +1502,17 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
       console.debug('createRequest: httpOptions:');
       console.debug(this._httpOptions);
 
-      self._apiService.postRaw(environment.apiApiUrl + 'narf/createaccessrequest', record, this._httpOptions, callbackError).subscribe(resp => {
+      self._narfService.postRaw(environment.apiConfig.narfApiUri + 'narf/createaccessrequest', record, this._httpOptions, callbackError).subscribe(resp => {
         setTimeout(() => {
           self._hideModal();
           
           if(resp) {
-            this.stageAnimation.show({ duration: 4500 });
+            // this.stageAnimation.show({ duration: 4500 });
 
             setTimeout(()=> {
-              if(self.form.mode.indexOf('REQUEST_') == 0) {
+              if(self.form.mode().indexOf('REQUEST_') == 0) {
                 self._resetForm();
-                self.form.mode = '';
+                self.form.mode.set('');
               }
             }, 2000);
           }
@@ -1529,7 +1558,7 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
       if(result) {
         self._showModal();
 
-        this._apiService.postRaw(environment.apiApiUrl + 'narf/updateaccessrecord', record, this._httpOptions, callbackError).subscribe(resp => {
+        this._narfService.postRaw(environment.apiConfig.narfApiUri + 'narf/updateaccessrecord', record, this._httpOptions, callbackError).subscribe(resp => {
           setTimeout(() => {
             self._hideModal();
             
@@ -1537,13 +1566,13 @@ export class NarfFormComponent implements OnInit, OnDestroy, AfterViewInit {
             console.debug(resp);
 
             if(resp) {
-              this.stageAnimation.show({ duration: 3500 });
+              // this.stageAnimation.show({ duration: 3500 });
 
               setTimeout(()=> {
                 // for request records
-                if(self.form.mode.indexOf('REQUEST_') == 0) {
+                if(self.form.mode().indexOf('REQUEST_') == 0) {
                   self._resetForm();
-                  self.form.mode = '';
+                  self.form.mode.set('');
                 }
                 else {
                   // for record edit

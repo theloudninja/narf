@@ -12,32 +12,42 @@
       </div>
     </div>
   </header>
-  <div class="inline-flex flex-item-2 flex-item-90-p-for-large-down centered">
-    <div class="form-container padding-tb-xxlg">
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+  <div class="inline-flex flex-item-2 cover-width flex-item-90-p-for-large-down centered">
+    <div class="form-container cover-width padding-tb-xxlg">
+      <form>
         <div class="form-layout">
             <div class="form-header">
                 <span class="bold font-lg uppercase"></span>
             </div>
             <div class="form-body">
-                <div class="form-group cover-width">
-                    <div class="input-group-column overflow-visible justify-center" style="gap:1em;" *ngIf="this._appStateInfo.msalAccount">
-                      <div class="inline-block flex-item-1"><span class="bold font-xxxlg">Hello {{ (this._appStateInfo.msalAccount!['name'] ?? 'noname').split(' ')[0] }}!</span></div>
-                      <div routerLink="/dashboard" class="flex-item-1"  class="button">CONTINUE</div>
+                <div class="form-group cover-width justify-center align-items-center">
+                  @if(_authenticationService.userContext.isAuthenticated) {
+                    <div class="input-group-column overflow-visible justify-center align-items-center" style="gap:1em;">
+                      <div class="inline-block flex-item-1">
+                        <span class="bold font-xxxlg">
+                          Hello {{ activeUser.firstName }}!
+                        </span>
+                      </div>
+                      <div routerLink="/dashboard" class="flex-item-1" class="button">&nbsp;CONTINUE&nbsp;</div>
                       <div class="flex-item-2 padding-md">
                         <div class="relative bold font-md hover-underline clickable" (click)="logOut()"><span>Sign me out</span></div>
                       </div>
                     </div>
-                    <div class="input-group flex-item-1" style="gap:0.5em !important;" *ngIf="!this._appStateInfo.msalAccount">
-                      <div class="cover-width-for-large-down button" (click)="logIn()">SIGN IN</div>
+                  } @else {
+                    <div class="input-group flex-item-1 justify-center" style="gap:0.5em !important;">
+                      <div class="cover-width-for-large-down button" style="box-sizing:border-box;border:20px solid #fff;outline-style:dashed;outline-width:5px;outline-color: var(--basecss-secondary-color);" (click)="logIn()">SIGN IN</div>
+                      <narf-log-in class="hide"></narf-log-in>
                     </div>
-                    <div *ngIf="loginStatus == 'LOGIN_FAILED'">
+                  }
+
+                  @if(loginStatus == 'LOGIN_FAILED') {
+                    <div>
                       Invalid login and/or password.
                     </div>
+                  }
                 </div>
             </div>
           </div>
         </form>
       </div>
-    </div>
 </div>

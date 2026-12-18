@@ -1,12 +1,14 @@
 import { Component, ViewChild, TemplateRef, ElementRef, Renderer2, Inject, OnInit, AfterContentChecked, AfterViewInit, AfterViewChecked, AfterContentInit, ViewContainerRef, EmbeddedViewRef } from '@angular/core';
-import { MatDialog, MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MatDialog, MAT_DIALOG_DATA, MatDialogRef, MatDialogClose, MatDialogActions, MatDialogContent } from '@angular/material/dialog';
 
 import { DialogGenericData } from './dialog-generic-data';
 
 @Component({
   selector: 'dialog-generic',
+  imports: [MatDialogClose, MatDialogActions, MatDialogContent],
   templateUrl: './dialog-generic.component.html',
-  styleUrls: ['./dialog-generic.component.css']
+  styleUrls: ['./dialog-generic.component.css'],
+  standalone: true
 })
 export class DialogGenericComponent implements OnInit, AfterContentInit, AfterContentChecked, AfterViewInit, AfterViewChecked {
 
@@ -93,10 +95,14 @@ export class DialogGenericComponent implements OnInit, AfterContentInit, AfterCo
     instance.ButtonCancel = buttonCancel == '' ? 'Cancel' : buttonCancel;
 
     if(type != 'CONFIRM') {
-        this.renderer.addClass(instance.ButtonCancelRef.nativeElement, 'hide');
+        if(instance.ButtonCancelRef && instance.ButtonCancelRef.nativeElement) {
+            this.renderer.addClass(instance.ButtonCancelRef.nativeElement, 'hide');
+        }
     }
     else {
-        this.renderer.removeClass(instance.ButtonCancelRef.nativeElement, 'hide');
+        if(instance.ButtonCancelRef && instance.ButtonCancelRef.nativeElement) {
+            this.renderer.removeClass(instance.ButtonCancelRef.nativeElement, 'hide');
+        }
         instance.ButtonOk = buttonOk == '' ? 'Yes' : buttonOk;
         instance.ButtonCancel = buttonCancel == '' ? 'No' : buttonCancel;
     }
@@ -145,35 +151,43 @@ export class DialogInstance {
   }
 
   public get Title(): string {
-    return this._title.nativeElement.innerHTML;
+    return this._title && this._title.nativeElement ? this._title.nativeElement.innerHTML : '';
   }
 
   public get Message(): string {
-    return this._message.nativeElement.innerHTML;
+    return this._message && this._message.nativeElement ? this._message.nativeElement.innerHTML : '';
   }
 
   public get ButtonOk(): string {
-    return this._buttonOk.nativeElement.innerHTML;
+    return this._buttonOk && this._buttonOk.nativeElement ? this._buttonOk.nativeElement.innerHTML : '';
   }
 
   public get ButtonCancel(): string {
-    return this._buttonCancel.nativeElement.innerHTML;
+    return this._buttonCancel && this._buttonCancel.nativeElement ? this._buttonCancel.nativeElement.innerHTML : '';
   }
 
   public set Title(html: string) {
-    this._title.nativeElement.innerHTML = html;
+    if (this._title && this._title.nativeElement) {
+        this._title.nativeElement.innerHTML = html;
+    }
   }
 
   public set Message(html: string) {
-    this._message.nativeElement.innerHTML = html;
+    if (this._message && this._message.nativeElement) {
+        this._message.nativeElement.innerHTML = html;
+    }
   }
 
   public set ButtonOk(html: string) {
-    this._buttonOk.nativeElement.innerHTML = html;
+    if (this._buttonOk && this._buttonOk.nativeElement) {
+        this._buttonOk.nativeElement.innerHTML = html;
+    }
   }
 
   public set ButtonCancel(html: string) {
-    this._buttonCancel.nativeElement.innerHTML = html;
+    if (this._buttonCancel && this._buttonCancel.nativeElement) {
+        this._buttonCancel.nativeElement.innerHTML = html;
+    }
   }
 
   private _getInfo(ref: MatDialogRef<any>): any {

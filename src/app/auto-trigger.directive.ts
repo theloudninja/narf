@@ -54,7 +54,7 @@ export class AutoTriggerDirective implements OnInit {
 
   @HostListener('keydown', ['$event'])
     onKeyDown(event: any) {
-      // console.debug(event);
+      console.debug(event);
       for(let i: number = 0; i < this.autoTriggerOn.length; i++) {
         if(event.keyCode == this.autoTriggerOn[i].charCodeAt(0)) {
           clearTimeout(this.lastTimeout);
@@ -69,13 +69,16 @@ export class AutoTriggerDirective implements OnInit {
     onInput(event: any) {
       // console.debug(event);
       // alert(event.inputType);
-
-      this.trigger(event);
+      if(this.autoTriggerDelay >= 0) {
+        this.trigger(event);
+      }
     }
   
   @HostListener('change', ['$event'])
     onChange(event: any) {
-      this.trigger(event);
+      if(this.autoTriggerDelay >= 0) {
+        this.trigger(event);
+      }
     }
 
     trigger(event: any) {

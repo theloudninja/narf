@@ -30,8 +30,8 @@ import { MatRipple } from '@angular/material/core';
         this.onLoad();
 
         var f: Function = () => {
-            console.debug('ripple pulse');
-            console.debug(_.ripple);
+            // console.debug('ripple pulse');
+            // console.debug(_.ripple);
             if (_.ripple) {
                 if(_.matRipplePulseState == true)
                 {
@@ -41,6 +41,7 @@ import { MatRipple } from '@angular/material/core';
                         _.rippleRef.element.style.mixBlendMode = this.matRipplePulseBlendMode;
                         _.rippleRef.element.style.backgroundColor = this.matRipplePulseColor;
                         _.rippleRef.element.style.zIndex = this.matRipplePulseZIndex;
+                        _.rippleRef.element.style.left = '18%';
                     }
 
                     for(let i:number = 0; i < 2; i++) {
@@ -64,6 +65,8 @@ import { MatRipple } from '@angular/material/core';
 
             setTimeout(f, this.matRipplePulseInterval);
         };
+
+        this.matRipplePulseEvent();
     }
 
     @HostListener('click', ['$event'])

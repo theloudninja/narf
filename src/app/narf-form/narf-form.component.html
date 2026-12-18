@@ -1,13 +1,10 @@
 <dialog-generic></dialog-generic>
-<badge-saving></badge-saving>
-<stage-animation animationCssClass="fa-solid fa-circle-check green" [scrollSource]="_document.getElementsByClassName('site-layout-shift')[0]"></stage-animation>
-
 <ng-template #dialogTemplateTeamMemberSearch>
     <h2 #dialogTitle matDialogTitle class="dialog-generic-title"></h2>
     <mat-dialog-content class="no-overflow">
         <div class="flex flow-column cover-width gap-sm">
             <div class="flex flow-column text-center gap-md">
-                <span class="fa-solid fa-user grey-efefef" style="font-size:4em;">&nbsp;</span>
+                <i class="fa-duotone fa-user grey-efefef" style="font-size:4em;"></i>
                 <div class="font-xxlg font-lg-for-medium-down bold">Let's find a Team Member...</div>
             </div>
             <span #dialogMessage class="dialog-generic-message"></span>
@@ -20,16 +17,19 @@
                     <span>Records:&nbsp;{{ _searches.teamMembers.results.length }}</span>
                 </div>
                 <div class="flex flow-column padding-md gap-sm cover-width shadowed-inner-md border-round-sm border-box" style="overflow:auto;">
-                    <div class="relative cover-width" style="height:15em;" *ngIf="_Util.isEmptyResultset(_searches.teamMembers.results)">
+                    @if(_Util.isEmptyResultset(_searches.teamMembers.results)) {
+                    <div class="relative cover-width" style="height:15em;">
                         <div class="flex flow-center cover justify-center align-items-center text-center">
                             <span>No records found yet.<br /><span class="italic">(Try typing a name or different keywords!)</span></span>
                         </div>
                     </div>
-                    <ng-container *ngIf="!_Util.isEmptyResultset(_searches.teamMembers.results)">
-                    <div class="relative cover-width" *ngFor="let record of _searches.teamMembers.results">
+                    }
+                    @if(_searchTeamMembersResults() && !_Util.isEmptyResultset(_searchTeamMembersResults())) {
+                    <ng-container>
+                    <div class="relative cover-width" *ngFor="let record of _searchTeamMembersResults()">
                         <div class="flex flow-row cover-width flex-column-for-medium-down gap-sm">
                             <div class="flex-item-5-pct text-center">
-                                <span class="fa-solid fa-user font-xlg grey-efefef">&nbsp;</span>
+                                <i class="fa-duotone fa-user font-xlg grey-efefef"></i>
                             </div>
                             <div class="flex-item-35-pct text-center-for-medium-down">
                                 <div class="flex flow-column">
@@ -39,11 +39,11 @@
                             </div>
                             <div class="flex-item-50-pct text-center-for-medium-down">
                                 <!-- 
-                                <img src="assets/images/logo-prh.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='PRH'" />
-                                <img src="assets/images/logo-pw.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='PW'" />
-                                <img src="assets/images/logo-whbr.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='WHBR'" />
-                                <img src="assets/images/logo-mkbh.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='MKBH'" />
-                                <img src="assets/images/logo-mkrs.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='MKRS'" /> 
+                                <img src="images/logo-prh.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='PRH'" />
+                                <img src="images/logo-pw.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='PW'" />
+                                <img src="images/logo-whbr.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='WHBR'" />
+                                <img src="images/logo-mkbh.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='MKBH'" />
+                                <img src="images/logo-mkrs.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='MKRS'" /> 
                                 -->
                                 <div *ngIf="record.companyCode=='FFL'">
                                     <span>Finance<br />Factors</span>
@@ -67,6 +67,7 @@
                         </div>
                     </div>
                     </ng-container>
+                    }
                 </div>
             </div>
         </div>
@@ -82,7 +83,7 @@
     <mat-dialog-content class="no-overflow">
         <div class="flex flow-column cover-width gap-sm">
             <div class="flex flow-column text-center gap-md">
-                <span class="fa-solid fa-magnifying-glass grey-efefef" style="font-size:4em;">&nbsp;</span>
+                <i class="fa-duotone fa-magnifying-glass grey-efefef" style="font-size:4em;"></i>
                 <div class="font-xxlg font-lg-for-medium-down bold">Lookup Access Record</div>
             </div>
             <span #dialogMessage class="dialog-generic-message"></span>
@@ -103,13 +104,16 @@
                     <span>Records:&nbsp;{{ _searches.accessRecords.results.length }}</span>
                 </div>
                 <div class="flex flow-column padding-md gap-sm cover-width shadowed-inner-md border-round-sm border-box" style="overflow:auto;">
-                    <div class="relative cover-width" style="height:15em;" *ngIf="_Util.isEmptyResultset(_searches.accessRecords.results)">
+                    @if(_Util.isEmptyResultset(_searches.accessRecords.results)) {
+                    <div class="relative cover-width" style="height:15em;">
                         <div class="flex flow-center cover justify-center align-items-center">
                             <span>No records found yet.<br />(Try some keywords!)</span>
                         </div>
                     </div>
-                    <ng-container *ngIf="!_Util.isEmptyResultset(_searches.accessRecords.results)">
-                    <div class="relative cover-width" *ngFor="let record of _searches.accessRecords.results">
+                    }
+                    @if(_searchAccessRecordsResults() && !_Util.isEmptyResultset(_searchAccessRecordsResults())) {
+                    <ng-container>
+                    <div class="relative cover-width" *ngFor="let record of _searchAccessRecordsResults()">
                         <div class="flex flow-row cover-width flex-column-for-medium-down gap-sm padding-md border-round-md shadowed-sm-for-medium-down border-box">
                             <div class="flex-item-10-pct">
                                 <div [ngClass]="(record.stateStatusCode=='PENDING' ? 'bg-orange' : 'bg-green') + ' padding-sm border-box border-round-md text-center white'" style="width:5em;min-width:5em;">
@@ -135,11 +139,11 @@
                                 <div *ngIf="record.companyCode=='WIC'">
                                     <span>Waipono</span>
                                 </div>
-                                <!-- <img src="assets/images/logo-prh.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='PRH'" />
-                                <img src="assets/images/logo-pw.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='PW'" />
-                                <img src="assets/images/logo-whbr.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='WHBR'" />
-                                <img src="assets/images/logo-mkbh.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='MKBH'" />
-                                <img src="assets/images/logo-mkrs.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='MKRS'" /> -->
+                                <!-- <img src="images/logo-prh.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='PRH'" />
+                                <img src="images/logo-pw.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='PW'" />
+                                <img src="images/logo-whbr.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='WHBR'" />
+                                <img src="images/logo-mkbh.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='MKBH'" />
+                                <img src="images/logo-mkrs.svg" class="opacity-5" style="height:40px;" *ngIf="record.companyCode=='MKRS'" /> -->
                             </div>
                             <div class="flex-item-10-pct">
                                 <div class="button cover-width-for-medium-down" (click)="selectAccessRecord(record)" title="Open this record">
@@ -152,6 +156,7 @@
                         </div>
                     </div>
                     </ng-container>
+                    }
                 </div>
             </div>
         </div>
@@ -164,7 +169,7 @@
 
 <div #animModalCloud class="absolute absolute-center hide" style="z-index:2500;width:20rem;height:20rem;--absolute-center-top-offset:15em;--absolute-center-left-offset:10em;">
     <div class="flex column cover justify-center align-items-center">
-        <img src="assets/images/anim-cloud-loading-horizontal-blue.svg">
+        <img src="images/anim-cloud-loading-horizontal-blue.svg">
     </div>
 </div>
 
@@ -174,20 +179,22 @@
     <div class="padding-tb-lg text-center-for-large-down">
         <div class="flex flow-row gap-sm center cover-width-80-pct margin-tb-lg align-items-center justify-center">
             <div class="flex-item-5-pct">
-                <a routerLink="/dashboard"><span class="fa-solid fa-circle-arrow-left font-xxlg" style="color:var(--basecss-primary-color-hover);"></span></a>
+                <a routerLink="/dashboard"><span class="fa-sharp-duotone fa-circle-arrow-left font-xxlg" style="color:var(--basecss-primary-color-hover);"></span></a>
             </div>
             <div class="flex-item-95-pct font-xxxlg font-xlg-for-medium-down bold text-center no-wrap keep-all" style="color:var(--basecss-primary-color-hover);">
-                <span class="fa-solid fa-plug-circle-plus font-xxlg font-xlg-for-medium-down no-wrap"></span>&nbsp;Network&nbsp;Access&nbsp;Request
+                <span class="fa-sharp-duotone fa-plug-circle-plus font-xxlg font-xlg-for-medium-down no-wrap"></span>&nbsp;Network&nbsp;Access&nbsp;Request
             </div>
         </div>
     </div>
-    <div id="prh_it_narf_flag_pending_container" class="release left border-round-sm -shadowed margin-lr-md padding-sm borderbox cursor-pointer" style="width: 60px; height: 25px; margin-top:-35px; background-color: red;" (click)="openAccessRecordSearch('RECORD_EDIT');" *ngIf="form.pendingCount>0">
+    @if(form.pendingCount>0) {
+    <div id="prh_it_narf_flag_pending_container" class="release left border-round-sm -shadowed margin-lr-md padding-sm borderbox cursor-pointer" style="width: 60px; height: 25px; margin-top:-35px; background-color: red;" (click)="openAccessRecordSearch('RECORD_EDIT');">
         <div id="prh_it_narf_flag_pending_text_container_outer" class="prh-it-narf-flag-pending-text-container cover"> 
             <div id="prh_it_narf_flag_pending_text_container" class="text-center"> 
                 <span id="prh_it_narf_flag_pending_text" class="white bold font-lg">{{ form.pendingCount }}</span> 
             </div> 
         </div>
     </div>
+    }
     <div id="prh_it_narf_toolbar_container" class="flex flow-column cover-width center-margin-tb-md padding-tb-md shadowed border-box" style="border-width:0px;border-style:solid;border-color:#ccc;background-color:#fff;" vif="editor==true">
         <div class="prh-it-narf-toolbar-item-container flex flow-row gap-sm flex-column-for-small-down justify-center items-dense-center padding-lg borderbox">
             <div class="release text-right hide" style="width:25px;height:65px;margin-left:-25px;">
@@ -195,7 +202,8 @@
                     <span class="font-sm bold black">TOOLS</span>
                 </div>
             </div>
-            <ng-container *ngIf="canReview() || true">
+            @if(canReview() || true) {
+            <ng-container>
             <div class="flex-item-4 cover-width-flex-for-small-down margin-tb-md-for-small-down">
                 <div class="cover-width-for-small-down padding-sm-for-medium-up text-center">
                     <div class="button cover-width-for-small-down font-md" style="min-width:10em;padding:1em;" (click)="openAccessRecordSearch('RECORD_EDIT');">
@@ -204,6 +212,7 @@
                 </div>
             </div>
             </ng-container>
+            }
             <div class="flex-item-4 cover-width-flex-for-small-down margin-tb-md-for-small-down">
                 <div class="cover-width-for-small-down padding-sm-for-medium-up text-center">
                     <div class="button cover-width-for-small-down font-md" style="min-width:10em;padding:1em;" (click)="selectNewAccessRecord()">
@@ -216,7 +225,8 @@
     <form id="narf_form" name="narf_form" class="form cover-width-for-medium-down">
     <div class="flex flow-column cover-width cover-width-for-medium-down padding-xlg shadowed bg-white border-box"> 
         <div id="narf_request_type_container" class="flex flow-column">
-            <div id="narf_status_container" class="flex flow-row flex-column-for-medium-down gap-md-for-medium-down justify-space-between" *ngIf="form.mode=='RECORD_EDIT'">
+            @if(form.mode()=='RECORD_EDIT') {
+            <div id="narf_status_container" class="flex flow-row flex-column-for-medium-down gap-md-for-medium-down justify-space-between">
                 <div class="relative padding-sm center-for-medium-down" style="width:150px;height:30px;margin-top:-35px;-margin-left:-25px;opacity:1.0;">
                     <div [ngClass]="(_workingRecord.stateStatusCode=='PENDING' ? 'bg-orange' : 'bg-green') + ' border-round-sm cover-width padding-md border-box text-center'" style="-text-indent:5px;line-height: 1.5em;">
                         <span class="font-lg bold white">{{ _workingRecord.stateStatusCode }}</span>
@@ -224,57 +234,65 @@
                 </div>
                 <div class="relative flex flow-row cover-width-33-pct center-for-medium-down align-items-center bg-orange padding-sm border-round-sm" style="min-width:19rem;max-height:1.5rem;-margin-top:-65px;">
                     <div class="cover-30x30 padding-tb-sm" style="flex: 0 0 15%;margin-top:-25px;">
-                        <img src="assets/images/anim-pencil-bounce-rotate.svg?v=0.0.0" class="-padding-sm cover-40x40 border-box" />
+                        <img src="images/anim-pencil-bounce-rotate.svg?v=0.0.0" class="-padding-sm cover-40x40 border-box" />
                     </div>
                     <div class="bold padding-lr-md border-box" style="text-indent:5px;line-height: 1.5em;">
                         <span class="white">EDITING&nbsp;ACCESS&nbsp;RECORD</span>
                     </div>
                 </div>
-            </div > 
-            <div class="flex flow-column cover-width" *ngIf="form.mode!='RECORD_EDIT'"> 
+            </div>
+            }
+            @else {
+            <div class="flex flow-column cover-width"> 
                 <div class="cover-width-for-small-down text-center-for-small-down">
-                    <div id="narf_step_icon_container_1" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down" *ngIf="form.mode!='RECORD_EDIT'">
-                        <img src="assets/images/step-by-step-1-circle-red.svg">
+                    @if(form.mode()!='RECORD_EDIT') {
+                    <div id="narf_step_icon_container_1" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down">
+                        <img src="images/step-by-step-1-circle-red.svg">
                     </div>
+                    }
                     <span class="margin-lg font-lg bold black">Request Is For...</span>
                 </div>
-            </div> 
-            <br /> 
-            <div class="narf-team-member-type-options-container flex flow-row items-bottom cover-width-80-pct center center-margin-tb-xxlg cover-width-for-small-down padding-md border-box" style="background-color:var(--basecss-primary-color-surface);border-style:dashed;border-width:3px;border-color:#999;" *ngIf="form.mode!='RECORD_EDIT'">
+            </div>
+            }
+            <br />
+            @if(form.mode()!='RECORD_EDIT') {
+            <div class="narf-team-member-type-options-container flex flow-row items-bottom cover-width-80-pct center center-margin-tb-xxlg cover-width-for-small-down padding-md border-box" style="background-color:var(--basecss-primary-color-surface);border-style:dashed;border-width:3px;border-color:#999;">
                 <div class="hover-background-color border-round-sm cursor-pointer" style="flex: 0 0 33%;text-align:center;--hover-background-color-color:var(--basecss-primary-color-hover-fade);" (click)="selectNewAccessRecord()">
                     <span class="font-md-for-medium-down bold black keep-all">New&nbsp;Hire&nbsp;/<br />Transfer&nbsp;(in)</span>
                     <br />
-                    <input id="narf_request_record_type_new" name="narf_request_record_type" type="radio" value="NEW" class="cover-25x25 clickable" [checked]="form.mode=='REQUEST_CREATE'" />
+                    <input id="narf_request_record_type_new" name="narf_request_record_type" type="radio" value="NEW" class="cover-25x25 clickable" [checked]="form.mode()=='REQUEST_CREATE'" />
                 </div> 
                 <div class="hover-background-color border-round-sm cursor-pointer" style="flex: 0 0 33%;text-align:center;--hover-background-color-color:var(--basecss-primary-color-hover-fade);" (click)="openTeamMemberSearch('REQUEST_CHANGE')">
                     <span class="font-md-for-medium-down bold black keep-all">Add&nbsp;/&nbsp;Change<br />(to&nbsp;existing)</span>
                     <br />
-                    <input id="narf_request_record_type_change" name="narf_request_record_type" type="radio" value="CHANGE" class="cover-25x25 clickable" [checked]="form.mode=='REQUEST_CHANGE'"/>
+                    <input id="narf_request_record_type_change" name="narf_request_record_type" type="radio" value="CHANGE" class="cover-25x25 clickable" [checked]="form.mode()=='REQUEST_CHANGE'"/>
                 </div> 
                 <div class="hover-background-color border-round-sm cursor-pointer" style="flex: 0 0 33%;text-align:center;--hover-background-color-color:var(--basecss-primary-color-hover-fade);" (click)="openTeamMemberSearch('REQUEST_DELETE')">
                     <span class="font-md-for-medium-down bold black keep-all">Remove<br />Access</span>
                     <br />
-                    <input id="narf_request_record_type_delete" name="narf_request_record_type" type="radio" value="DELETE" class="cover-25x25 clickable" [checked]="form.mode=='REQUEST_DELETE'" />
+                    <input id="narf_request_record_type_delete" name="narf_request_record_type" type="radio" value="DELETE" class="cover-25x25 clickable" [checked]="form.mode()=='REQUEST_DELETE'" />
                 </div> 
                 <br /><br />
-            </div> 
+            </div>
+            }
         </div>
-        <div class="narf-body-container flex flow-column" *ngIf="form.mode=='REQUEST_CREATE' || form.mode=='REQUEST_CHANGE' || form.mode=='REQUEST_DELETE' || form.mode=='RECORD_EDIT'">
+        @if(form.mode()=='REQUEST_CREATE' || form.mode()=='REQUEST_CHANGE' || form.mode()=='REQUEST_DELETE' || form.mode()=='RECORD_EDIT') {
+        <div class="narf-body-container flex flow-column">
             <div class="cover-width cover-width-for-small-down text-center-for-small-down">
-                <div id="narf_step_icon_container_2" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down" *ngIf="form.mode!='RECORD_EDIT'">
-                    <img src="assets/images/step-by-step-2-circle-red.svg">
+                <div id="narf_step_icon_container_2" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down" *ngIf="form.mode()!='RECORD_EDIT'">
+                    <img src="images/step-by-step-2-circle-red.svg">
                 </div>
                 <span class="margin-lg font-lg bold black">
                     Team Member Info
                 </span>
             </div> 
             <br /> 
-            <div class="flex flow-row cover-width center-margin-tb-lg  justify-flex-start align-items-center padding-xlg border-box" style="background-color:#f6faff;" *ngIf="form.mode=='RECORD_EDIT'">
+            <div class="flex flow-row cover-width center-margin-tb-lg  justify-flex-start align-items-center padding-xlg border-box" style="background-color:#f6faff;" *ngIf="form.mode()=='RECORD_EDIT'">
                 <span id="narf_team_member_name" class="bold font-xxlg black">
                     {{ _workingRecord.assigneeFirstName }} {{ _workingRecord.assigneeLastName }}
                 </span>
             </div>
-            <div class="cover-width center-margin-tb-lg padding-xlg border-box" style="background-color:#fafafa;" *ngIf="form.mode=='RECORD_EDIT'">
+            <div class="cover-width center-margin-tb-lg padding-xlg border-box" style="background-color:#fafafa;" *ngIf="form.mode()=='RECORD_EDIT'">
                 <div class="flex flow-row flex-column-for-medium-down justify-flex-end align-items-center">
                     <div class="flex-item-67-pct">&nbsp;</div>
                     <div class="flex flow-row flex-item-33-pct">
@@ -352,7 +370,7 @@
                         <input id="narf_property_option_prh" name="narf_property_option" type="radio" value="PRH" class="cover-25x25 clickable" [(ngModel)]="_workingRecord.companyCode" [checked]="_workingRecord.companyCode=='PRH'||_workingRecord.companyCode=='PRH'" />
                     </div>
                     <div class="padding-tb-sm text-center" style="min-width:110px;">
-                        <img src="assets/images/logo-prh.svg" style="height:40px;" />
+                        <img src="images/logo-prh.svg" style="height:40px;" />
                     </div>
                 </div> 
                 <div class="flex flow-column flex-item-5 flex align-items-center hover-background-color border-round-sm cursor-pointer margin-tb-md" style="--hover-background-color-color:#cce4fb;" (click)="setCompany('PW')">
@@ -360,7 +378,7 @@
                         <input id="narf_property_option_pw" name="narf_property_option" type="radio" value="PW" class="cover-25x25 clickable" [(ngModel)]="_workingRecord.companyCode" [checked]="_workingRecord.companyCode=='PW'||_workingRecord.companyCode=='PW'"/>
                     </div>
                     <div class="padding-tb-sm text-center" style="min-width:110px;">
-                        <img src="assets/images/logo-pw.svg?v=0.0.0" style="height:40px;" />
+                        <img src="images/logo-pw.svg?v=0.0.0" style="height:40px;" />
                     </div>
                 </div> 
                 <div class="flex flow-column flex-item-5 flex align-items-center hover-background-color border-round-sm cursor-pointer margin-tb-md" style="--hover-background-color-color:#cce4fb;" (click)="setCompany('WHBR')">
@@ -368,7 +386,7 @@
                         <input id="narf_property_option_whbr" name="narf_property_option" type="radio" value="WHBR" class="cover-25x25 clickable" [(ngModel)]="_workingRecord.companyCode" [checked]="_workingRecord.companyCode=='WHBR'||_workingRecord.companyCode=='WHBR'" />
                     </div>
                     <div class="padding-tb-sm text-center" style="min-width:110px;">
-                        <img src="assets/images/logo-whbr.svg?v=0.0.0" style="height:40px;" />
+                        <img src="images/logo-whbr.svg?v=0.0.0" style="height:40px;" />
                     </div>
                 </div> 
                 <div class="flex flow-column flex-item-5 flex align-items-center hover-background-color border-round-sm cursor-pointer margin-tb-md" style="--hover-background-color-color:#cce4fb;" (click)="setCompany('MKBH')">
@@ -376,7 +394,7 @@
                         <input id="narf_property_option_mkbh" name="narf_property_option" type="radio" value="MKBH" class="cover-25x25 clickable" [(ngModel)]="_workingRecord.companyCode" [checked]="_workingRecord.companyCode=='MKBH'||_workingRecord.companyCode=='MKBH'" />
                     </div>
                     <div class="padding-tb-sm text-center" style="min-width:110px;">
-                        <img src="assets/images/logo-mkbh.svg?v=0.0.1" style="height:40px;" />
+                        <img src="images/logo-mkbh.svg?v=0.0.1" style="height:40px;" />
                     </div>
                 </div> 
                 <div class="flex flow-column flex-item-5 flex align-items-center hover-background-color border-round-sm cursor-pointer margin-tb-md" style="--hover-background-color-color:#cce4fb;" (click)="setCompany('MKRS')">
@@ -384,7 +402,7 @@
                         <input id="narf_property_option_mkrs" name="narf_property_option" type="radio" value="MKRS" class="cover-25x25 clickable" [(ngModel)]="_workingRecord.companyCode" [checked]="_workingRecord.companyCode=='MKRS'||_workingRecord.companyCode=='MKRS'" />
                     </div>
                     <div class="padding-tb-sm text-center"  style="min-width:110px;">
-                        <img src="assets/images/logo-mkrs.svg?v=0.0.0" style="height:40px;" />
+                        <img src="images/logo-mkrs.svg?v=0.0.0" style="height:40px;" />
                     </div>
                 </div> 
             </div> 
@@ -428,7 +446,7 @@
                             <input id="narf_team_member_last_name" name="narf_team_member_last_name" maxlength="30" type="text" class="font-lg" [(ngModel)]="_workingRecord.assigneeLastName" />
                         </div> 
                     </div> 
-                    <div id="narf_team_member_name_new_toggle_container" class="narf-team-member-name-new-toggle-container cover-width text-right" *ngIf="form.mode=='REQUEST_CHANGE'">
+                    <div id="narf_team_member_name_new_toggle_container" class="narf-team-member-name-new-toggle-container cover-width text-right" *ngIf="form.mode()=='REQUEST_CHANGE'">
                         <span class="link bold font-xsm clickable" (click)="toggleChangeName();">
                             CHANGE NAME
                         </span>
@@ -488,23 +506,23 @@
             <br /> 
             <div class="narf-system-access-options-container cover-width"> 
                 <div class="cover-width-for-small-down text-center-for-small-down"> 
-                    <div id="narf_step_icon_container_3" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down"><img src="assets/images/step-by-step-3-circle-red.svg" *ngIf="form.mode=='RECORD_EDIT'"></div>
+                    <div id="narf_step_icon_container_3" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down"><img src="images/step-by-step-3-circle-red.svg" *ngIf="form.mode()=='RECORD_EDIT'"></div>
                     <span class="margin-lg font-lg bold black">Options / System Requests</span> 
                 </div> 
-                <div class="cover-width-70-pct center-margin-tb-lg bg-orange-lighter" style="border-left-width:5px;border-left-color:orange;border-left-style:solid;" *ngIf="form.mode=='RECORD_EDIT' && _workingRecord.stateStatusCode=='PENDING'">
+                <div class="cover-width-70-pct center-margin-tb-lg bg-orange-lighter" style="border-left-width:5px;border-left-color:orange;border-left-style:solid;" *ngIf="form.mode()=='RECORD_EDIT' && _workingRecord.stateStatusCode=='PENDING'">
                     <div class="padding-md font-md box-sizing" style="line-height:1.25rem;">
                         <span class="black"></span>Highlighted fields (and the filled values) are from open requests.
                     </div>
                 </div> 
-                <div class="flex flow-column gap-sm cover-width-70-pct center-margin-tb-xlg padding-xlg bg-fafafa shadowed" *ngIf="!_Util.isEmptyResultset(_workingRecord.accessRequests) && form.mode=='RECORD_EDIT' && _workingRecord.stateStatusCode=='PENDING'">
+                <div class="flex flow-column gap-sm cover-width-70-pct center-margin-tb-xlg padding-xlg bg-fafafa shadowed" *ngIf="!_Util.isEmptyResultset(_workingRecord.accessRequests) && form.mode()=='RECORD_EDIT' && _workingRecord.stateStatusCode=='PENDING'">
                     <div class="flex flow-row gap-xsm"> 
-                        <span class="fa-solid fa-layer-group black"></span>
+                        <span class="fa-sharp-duotone fa-layer-group black"></span>
                         <span class="font-md bold black">Open Requests</span> 
                     </div>
                     <div class="flex flow-column gap-sm cover-width">
                         <div class="flex flow-row align-items-center padding-tb-sm hover-background-color border-round-sm border-box clickable" style="--hover-background-color-color:#cce4fb;" *ngFor="let request of _workingRecord.accessRequests | keyvalue">
                             <div [class]="'flex-item-1 -' + _requestTypes[$any(request).value.accessRequestTypeCode].backgroundColor">
-                                <mat-checkbox [name]="'narf_access_request_item_' + $any(request).value.accessRequestId" [value]="$any(request).value.accessRequestId" [(ngModel)]="$any(request).value.checked" autoTrigger [autoTriggerDelay]="250" (autoTriggerCall)="updateRequestStack()">
+                                <mat-checkbox [name]="'narf_access_request_item_' + $any(request).value.accessRequestId" value="$any(request).value.accessRequestId" [(ngModel)]="$any(request).value.checked" autoTrigger [autoTriggerDelay]="250" (autoTriggerCall)="updateRequestStack()">
                                     <div class="flex flow-row cover-width" style="max-height:1.5em;">
                                         <div [class]="'flex-item-15-pct text-center margin-lr-sm border-round-sm ' + _requestTypes[$any(request).value.accessRequestTypeCode].backgroundColor">
                                             <span class="padding-lr-sm font-md bold white border-box">{{ $any(request).value.accessRequestTypeCode }}</span>
@@ -548,7 +566,7 @@
                             <div class="flex flow-row gap-xsm justify-center align-items-center hover-background-color cursor-pointer anim-fade-in active" style="--hover-background-color-color:#cce4fb;">
                             <!--  + getAccessRequestCssClassList('SYSTEM_ACCESS_OPTION', $any(option).value.systemAccessOptionCode, _workingRecord.accessRequestListVersion) -->
                                 <div [ngClass]="'flex-item-1'">
-                                    <mat-checkbox [name]="'narf_system_access_option_' + $any(option).value.systemAccessOptionId" [ngClass]="'border-round-md ' + getAccessRequestCssClassList('SYSTEM_ACCESS_OPTION', $any(option).value.systemAccessOptionCode)" [value]="$any(option).value.systemAccessOptionId" [(ngModel)]="_workingRecord.systemAccessOptions[$any(option).value.systemAccessOptionId].checked"></mat-checkbox>{{ $any(option).value.displayName }}
+                                    <mat-checkbox [name]="'narf_system_access_option_' + $any(option).value.systemAccessOptionId" [ngClass]="'border-round-md ' + getAccessRequestCssClassList('SYSTEM_ACCESS_OPTION', $any(option).value.systemAccessOptionCode)" value="$any(option).value.systemAccessOptionId" [(ngModel)]="_workingRecord.systemAccessOptions[$any(option).value.systemAccessOptionId].checked"></mat-checkbox>{{ $any(option).value.displayName }}
                                     <!-- input [name]="'narf_system_access_option_' + $any(option).value.systemAccessOptionId" [value]="$any(option).value.systemAccessOptionId" type="checkbox" [checked]="_workingRecord.hasSystemAccessOption($any(option).value)" -->
                                 </div>
                             </div>
@@ -556,10 +574,12 @@
                     </ng-container>
                 </div>
                 <div class="cover-width">
-                    <img src="assets/images/hr-grey-fade.png" class="cover-width margin-tb-xlg" style="height:2px;" />
+                    <img src="images/hr-grey-fade.png" class="cover-width margin-tb-xlg" style="height:2px;" />
                 </div>
             </div> 
             <div class="narf-email-domain-container flex flow-column gap-sm cover-width ">
+                @if(false) {
+                <ng-container>
                 <div class=""> 
                     <div id="narf_step_icon_container_3" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down"></div>
                     <span class="margin-lg font-lg bold black">Email Address @</span> 
@@ -573,8 +593,28 @@
                         </div>
                     </mat-radio-group>
                 </div>
+                </ng-container>
+                }
+                <ng-container>
+                <div class=""> 
+                    <div id="narf_step_icon_container_3" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down"></div>
+                    <span class="margin-lg font-lg bold black">Email Address (setup)</span> 
+                </div> 
+                <div class="narf-email-domain-options-list-container cover-width-60-pct flex flow-column gap-sm cover-width-for-small-down center">
+                    <mat-radio-group #emailAddressDomainRadioGroup name="narf_email_address_domain" [value]="_workingRecord.emailAddressDomain" [(ngModel)]="_workingRecord.emailAddressDomain" [ngModelOptions]="{standalone: true}" (change)="onChangeEmailDomain($event)">
+                        <div class="relative flex flow-row gap-sm cover-width-align-items-center clickable" (click)="selectEmailDomainOption(email);" *ngFor="let email of _emailDomainOptions | keyvalue"> 
+                            <mat-radio-button class="clickable" [checked]="$any(email).value.id==_workingRecord.emailAddressDomain" [value]="$any(email).value.id">
+                                <span class="clickable font-xlg">Yes</span>
+                            </mat-radio-button>
+                            <mat-radio-button class="clickable" [checked]="$any(email).value.id==''" [value]="">
+                                <span class="clickable font-xlg">No</span>
+                            </mat-radio-button>
+                        </div>
+                    </mat-radio-group>
+                </div>
+                </ng-container>
                 <div class="show-for-small-down"><br /></div>
-                <ng-container *ngIf="form.mode=='REQUEST_DELETE'">
+                <ng-container *ngIf="form.mode()=='REQUEST_DELETE'">
                     <div class="narf-email-forward-heading-container">
                         <div id="narf_step_icon_container_3" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down"></div>
                         <span class="margin-lg font-lg bold black">Email forwarding</span> 
@@ -594,7 +634,35 @@
                     </div>
                 </ng-container>
                 <div class="cover-width">
-                    <img src="assets/images/hr-grey-fade.png" class="cover-width margin-tb-xlg" style="height:2px;" />
+                    <img src="images/hr-grey-fade.png" class="cover-width margin-tb-xlg" style="height:2px;" />
+                </div>
+                <div class="narf-email-forward-heading-container">
+                    <div id="narf_step_icon_container_3" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down"></div>
+                    <span class="margin-lg font-lg bold black">Email Group Membership</span> 
+                </div>
+                <div class="cover-width-60-pct center">
+                    <div class="flex flow-row flex-column-for-medium-down align-items-center">
+                        <div class="flex-item-90-pct font-md text-left border-round-md padding-sm">
+                            <input id="narf_email_group_membership" name="narf_email_group_membership" maxlength="1000" type="text" class="font-lg" [(ngModel)]="_workingRecord.emailGroupMembership" />
+                        </div> 
+                    </div>
+                </div>
+                <div class="cover-width">
+                    <img src="images/hr-grey-fade.png" class="cover-width margin-tb-xlg" style="height:2px;" />
+                </div>
+                <div class="narf-email-forward-heading-container">
+                    <div id="narf_step_icon_container_3" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down"></div>
+                    <span class="margin-lg font-lg bold black">SharePoint Folders</span> 
+                </div>
+                <div class="cover-width-60-pct center">
+                    <div class="flex flow-row flex-column-for-medium-down align-items-center">
+                        <div class="flex-item-90-pct font-md text-left border-round-md padding-sm">
+                            <input id="narf_sharepoint_folders" name="narf_sharepoint_folders" maxlength="1000" type="text" class="font-lg" [(ngModel)]="_workingRecord.sharePointFolders" />
+                        </div> 
+                    </div>
+                </div>
+                <div class="cover-width">
+                    <img src="images/hr-grey-fade.png" class="cover-width margin-tb-xlg" style="height:2px;" />
                 </div>
                 <div class="">
                     <div id="narf_step_icon_container_3" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down"></div>
@@ -619,10 +687,10 @@
                     </div>
                 </div>
                 <div class="cover-width">
-                    <img src="assets/images/hr-grey-fade.png" class="cover-width margin-tb-xlg" style="height:2px;" />
+                    <img src="images/hr-grey-fade.png" class="cover-width margin-tb-xlg" style="height:2px;" />
                 </div>
                 <div class="">
-                    <div id="narf_step_icon_container_3" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down" *ngIf="form.mode!='RECORD_EDIT'">
+                    <div id="narf_step_icon_container_3" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down" *ngIf="form.mode()!='RECORD_EDIT'">
                     </div>
                     <span class="margin-lg font-lg bold black">Voicemail</span>
                 </div>
@@ -641,13 +709,13 @@
                     </div>
                 </div>
                 <div class="cover-width">
-                    <img src="assets/images/hr-grey-fade.png" class="cover-width margin-tb-xlg" style="height:2px;" />
+                    <img src="images/hr-grey-fade.png" class="cover-width margin-tb-xlg" style="height:2px;" />
                 </div>
             </div>
             <div class="narf-additional-requests-container cover-width ">
                 <div class="cover-width-for-small-down text-center-for-small-down"> 
-                    <div id="narf_step_icon_container_4" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down" *ngIf="form.mode!='RECORD_EDIT'">
-                        <img src="assets/images/step-by-step-4-circle-red.svg">
+                    <div id="narf_step_icon_container_4" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down" *ngIf="form.mode()!='RECORD_EDIT'">
+                        <img src="images/step-by-step-4-circle-red.svg">
                     </div>
                     <span [ngClass]="'padding-sm border-round-md font-lg bold black ' + getAccessRequestCssClassList('FIELD', 'additionalRequests')">Comments / Additional Requests</span> 
                 </div> 
@@ -662,8 +730,8 @@
             </div> 
             <div class="narf-authorization-container cover-width"> 
                 <div class="cover-width-for-small-down text-center-for-small-down"> 
-                    <div id="narf_step_icon_container_5" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down" *ngIf="form.mode!='RECORD_EDIT'">
-                        <img src="assets/images/step-by-step-5-circle-red.svg">
+                    <div id="narf_step_icon_container_5" class="cover-32x32 cover-45x45-for-small-down left-for-medium-up center-for-small-down padding-tb-lg-for-small-down" *ngIf="form.mode()!='RECORD_EDIT'">
+                        <img src="images/step-by-step-5-circle-red.svg">
                     </div>
                     <span class="margin-lg font-lg bold black">Authorization</span> 
                 </div> 
@@ -716,13 +784,14 @@
             </div>
             <div class="cover-width">
                 <div class="cover-width-90-pct flex flow-row justify-flex-end right-for-medium-up cover-width-for-small-down padding-tb-lg text-right">
-                    <div class="button clear-for-small-down cover-width-for-small-down" (click)="createRequest();" *ngIf="form.mode=='REQUEST_CREATE' || form.mode=='REQUEST_CHANGE' || form.mode=='REQUEST_DELETE'">SUBMIT</div>&nbsp;
-                    <div class="button clear-for-small-down cover-width-for-small-down" (click)="updateRecord();" *ngIf="form.mode=='RECORD_EDIT' && _workingRecord.stateStatusCode=='PENDING'">CONFIRM</div>
-                    <div class="button clear-for-small-down cover-width-for-small-down" (click)="updateRecord();" *ngIf="form.mode=='RECORD_EDIT' && _workingRecord.stateStatusCode=='ACTIVE'">SAVE</div>&nbsp;
+                    <div class="button clear-for-small-down cover-width-for-small-down" (click)="createRequest();" *ngIf="form.mode()=='REQUEST_CREATE' || form.mode()=='REQUEST_CHANGE' || form.mode()=='REQUEST_DELETE'">SUBMIT</div>&nbsp;
+                    <div class="button clear-for-small-down cover-width-for-small-down" (click)="updateRecord();" *ngIf="form.mode()=='RECORD_EDIT' && _workingRecord.stateStatusCode=='PENDING'">CONFIRM</div>
+                    <div class="button clear-for-small-down cover-width-for-small-down" (click)="updateRecord();" *ngIf="form.mode()=='RECORD_EDIT' && _workingRecord.stateStatusCode=='ACTIVE'">SAVE</div>&nbsp;
                     <div class="button clear-for-small-down cover-width-for-small-down" (click)="resetPage()">CANCEL</div>
                 </div>
             </div>
-    </div> 
+        </div>
+        }
     </div> 
     </form>
 </div>

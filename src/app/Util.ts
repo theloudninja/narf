@@ -8,6 +8,13 @@ export class Util {
     alphaNumeric: '^[a-zA-Z0-9]+$'
   };
 
+  static clone(obj: any): any {
+    if (obj == null || typeof obj != 'object') {
+      return obj;
+    }
+    return JSON.parse(JSON.stringify(obj));
+  }
+
   static isEmpty(obj: any): boolean | undefined {
     if(typeof obj == 'string') {
       return Util.isStringEmpty(obj);
@@ -30,7 +37,7 @@ export class Util {
     }
   
     // DEBUG
-    // console.debug(typeof (obj));
+    // alert(typeof (obj))
   
     // Note: "abc" == "string"; new String("abc") == "object"
     if(typeof obj != "string" && typeof obj != "object") {
@@ -44,8 +51,7 @@ export class Util {
     // if Number?
     obj = new String(obj);
   
-    // DEBUG
-    // console.debug(obj.replace(/\s/gi, "") == "");
+    // alert(obj.replace(/\s/gi, "") == "");
 
     if(obj.replace(/\s/gi, "") == "") {
       return true;
@@ -58,6 +64,10 @@ export class Util {
     return false;
   };
   
+  static isArray(obj: any): boolean {
+    return Array.isArray(obj);
+  }
+
   static isArrayEmpty = function (o: any, descendants_too: boolean = false, depth: number = 0): boolean | undefined {
     let ret: any = true,
       count = 0;
@@ -89,15 +99,6 @@ export class Util {
   
     return ret;
   };
-
-    static clone(obj: any): object {
-    // console.debug('clone:');
-    // console.debug(JSON.stringify(obj));
-    // console.debug(JSON.parse(JSON.stringify(obj)));
-
-    return JSON.parse(JSON.stringify(obj));
-  }
-
   
   static count(obj: any): number {
     let i = 0;
@@ -105,18 +106,18 @@ export class Util {
     return i;
   };
 
-  // static length(obj: any): number {
-  //   let v: string = '';
+  static length(obj: any): number {
+    let v: string = '';
     
-  //   if(typeof(obj) == 'object') {
-  //     return Util.count(obj);
-  //   }
-  //   else {
-  //     v += (obj + '');
-  //   }
+    if(typeof(obj) == 'object') {
+      return Util.count(obj);
+    }
+    else {
+      v += (obj + '');
+    }
 
-  //   return v.length;
-  // }
+    return v.length;
+  }
 
   static get(obj: any, s: string, default_fail: string = '') {
     return typeof obj == 'object' ? (s in obj) ? obj[s] : default_fail : default_fail;
@@ -126,9 +127,30 @@ export class Util {
     return ((new RegExp(regex, 'gim')).test(s) ? s : default_fail);
   };
 
-  static isEmptyResultset(a: any[]): boolean {
+  static isEmptyResultset(a: any[] | any): boolean {
     a = a || [];
-    return a.length == 0 || (a.length == 1 && (a[0] == null || a[0] == '' || ("" in a[0]))) ? true : false;
+    let len = !Array.isArray(a) ? this.count(a) : a.length || 0;
+    return len == 0 || (len == 1 && (a[0] == null || a[0] == '' || ("" in a[0]))) ? true : false;
+  }
+
+  static pluralize(s: string): string {
+    if(s.endsWith('y')) {
+      return s.slice(0, -1) + 'ies';
+    }
+    else if(!s.endsWith('s') && s.endsWith('es')) {
+      return s + 's';
+    }
+    return s;
+  }
+
+  static depluralize(s: string): string {
+    if(s.endsWith('ies')) {
+      return s.slice(0, -3) + 'y';
+    }
+    else if(s.endsWith('s')) {
+      return s.slice(0, -1);
+    }
+    return s;
   }
 
   static urlArg (key: string): string {
@@ -173,7 +195,6 @@ export class Util {
       }
   }
 
-  // Observable version.
   static copyMembersToRoot(obj: any, root: any = null, depth: number = 0, depthMax: number = 5): Observable<any> {
     
     return new Observable((observer) => {
@@ -196,66 +217,6 @@ export class Util {
       }
       observer.next(root);
   });
-}
-
-static patchKey(target: any | Map<string, any>, key: string, value: any | Map<string, any>, create: boolean = true, overwrite: boolean = true): any {
-    target = target || new Map<string, any>();
-    value = value || new Map<string, any>();
-
-    (
-      target instanceof Map ? 
-        (!target.has(key) ? target.set(key, new Map<string, any>()) : null) : 
-      typeof target == 'object' ? (key in target ? target[key] : 
-        (create ? target[key] = {} : null)) : null
-    );
-
-    // DEBUG
-    // console.debug('mergeKey() key: ' + key + ', create: ' + create + ', overwrite: ' + overwrite);
-    // console.debug('target:' + typeof target + (target instanceof Map ? ' (Map)' : ''));
-    // console.debug(target);
-    // console.debug('source:' + typeof value + (value instanceof Map ? ' (Map)' : ''));
-    // console.debug(value);
-
-    if(typeof target == 'object' && !(target instanceof Map) && typeof value == 'object' && !(value instanceof Map)) {
-      return Object.assign(target, (overwrite || !(key in target) ? { [key]: value[key] } : (create ? { [key]: {} } : {})));
-    }
-    else if(target instanceof Map) {
-      if(overwrite || !target.has(key)) {
-        if(value instanceof Map) {
-          // Object.assign(target.get(key), value);
-          value.forEach(([k, v]) => {
-            target.get(key).set(k, v);
-          });
-        }
-        else {
-          Object.entries(value).forEach(([k, v]) => {
-            // console.debug('patchKey() set ' + k + ' in target Map from source object');
-            if(target.has(key)) {
-              if(!target.get(key)) {
-                target.set(key, new Map<string, any>());
-              }
-              target.get(key) instanceof Map ? target.get(key).set(k, v) : target.get(key)[k] = v;
-            }
-            else if(create) {
-              target.set(key, new Map<string, any>().set(k, v));
-            }
-          });
-
-        // NOTE: These do not work as expected
-        // Object.assign<string, any>(target.get(key), value); // this creates a Map(0) object, and places the key/values as members (not as map entries)
-        // Object.assign(target.get(key), new Map<string, any>(Object.entries(value)));
-        
-        // DEBUG
-        // console.debug("patchKey()");
-        // console.debug(value);
-        // console.debug(target);
-        // console.debug(new Map<string, any>(Object.entries(value)));
-        // console.debug('mergeKey() set ' + key + ' in target Map from source object');
-        }
-      }
-    }
-
-    return target;
 }
 
   static randomf(start: number, end: number): number {
@@ -340,9 +301,8 @@ static patchKey(target: any | Map<string, any>, key: string, value: any | Map<st
 		let date_sd = new Date(sd);
 		let date_ed = new Date(ed);
 		
-    // DEBUG
-		// console.debug(date_sd.toLocaleDateString());
-		// console.debug(date_ed.toLocaleDateString());
+		console.debug(date_sd.toLocaleDateString());
+		console.debug(date_ed.toLocaleDateString());
 		
 		let offset_time_sd = ((date_sd.getMinutes() * 60 + date_sd.getSeconds()) * 1000) + date_sd.getMilliseconds();
 		let offset_time_ed = ((date_ed.getMinutes() * 60 + date_ed.getSeconds()) * 1000) + date_ed.getMilliseconds();
@@ -365,7 +325,7 @@ static patchKey(target: any | Map<string, any>, key: string, value: any | Map<st
   }
 
   
-  static goToUrl(redirectUrl: string, timeout: number, newTab: boolean): void {
+  static goToUrl(redirectUrl: string, newTab: boolean = true, timeout: number): void {
     if (newTab) {
       window.open(redirectUrl, "_blank");
     }
@@ -444,19 +404,19 @@ static patchKey(target: any | Map<string, any>, key: string, value: any | Map<st
     return header.join(',') + '\r\n' + rows.join('\r\n');
   }
 
-  static export(o: any, filename: string): void {
+  static export(o: any, filename: string, mimeType: string = 'application/octet-stream'): void {
 		// for binary data
 		// let csvBlob = new Blob([new Uint8Array(csv_data)], { type: 'text/csv' });
-		let csvBlob = new Blob([o], { type: 'text/csv' });
+		let exportBlob = new Blob([o], { type: mimeType });
 
-    var csv_url = URL.createObjectURL(csvBlob),
+    var blobUrl = URL.createObjectURL(exportBlob),
       a = document.createElement('a');
 
     document.body.appendChild(a);
 
     a.id = 'exportfile_' + Math.random();
     a.download = filename;
-    a.href = csv_url;
+    a.href = blobUrl;
 
     a.click();
 
@@ -485,42 +445,32 @@ static patchKey(target: any | Map<string, any>, key: string, value: any | Map<st
   
     return ret;
   };
-
-  static uncapitalizeWords(text: string): string {
-
-    let ret = "",
-    s : string = text,
-    ary: string[] = s.split(" "),
-    i = 0;
-      
-    for(i = 0; i < ary.length; i++) {
-      var word = ary[i].toString();
-      word = (word.substring(0, 1).toLowerCase() + 
-            word.substring(1, word.length));
-              
-      if(i < (ary.length-1))
-        word = (word + " ");
-        
-      word = word.replace(/'/g, "");
-        
-      ret += word;
-    }
-  
-    return ret;
-  };
 }
 
 export class DateUtil {
   static diff(interval: string, date1: string, date2: string = ''): number {
     let mult: any = {
       'd': 1000 * 60 * 60 * 24,
-      'mm': 1000 * 60 * 60,
-      'ss': 1000 * 60
+      'mm': 1000 * 60,
+      'ss': 1000
     }, 
     d1: number = Date.parse(date1), 
     d2: number = (date2 == '' ? Date.now() : Date.parse(date2));
 
+    // alert(d2 - d1);
+
     return ((d2 - d1) / mult[interval]);
+  }
+
+  static toISO(date: string): string {
+    let d = new Date(date);
+    let yyyy = d.getFullYear();
+    let mm = (d.getMonth() + 1).toString().padStart(2, '0');
+    let dd = d.getDate().toString().padStart(2, '0');
+    let hh = d.getHours().toString().padStart(2, '0');
+    let min = d.getMinutes().toString().padStart(2, '0');
+    let ss = d.getSeconds().toString().padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}T${hh}:${min}:${ss}`;
   }
 }
 

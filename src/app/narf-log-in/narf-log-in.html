@@ -1,0 +1,41 @@
+<div class="flex flow-column cover-width-60-pct cover-width-for-medium-down center justify-center align-items-center padding-xlg border-box" style="max-width:35rem;min-width:30rem;">
+    <div class="cover-width font-lg bold">
+        <div class="flex-row margin-tb-lg">
+          <div class="flex align-items-center gap-xsm" style="border-bottom: #000 dashed 1px;">
+            </div>
+        </div>
+      </div>
+    <div class="flex flow-column flex-item-95-pct cover-width-90-pct gap-md flex-column-for-large-down -border">
+
+        @if(ResultMessage && ResultMessage != '') {
+        <div>
+            <div class="flex flow-column justify-center align-items-center text-center margin-tb-md padding-tb-xlg border-box" style="background-color: #fce0e0;border-top-width:3px;border-bottom-width:3px;border-top-style:dashed;border-bottom-style:dashed;border-top-color:#f87171;border-bottom-color:#f87171;">
+                <span class="font-lg bold word-wrap">{{ ResultMessage }}</span>
+            </div>
+        </div>
+        }
+
+        <form [formGroup]="formGroupLogin" class="flex flow-column cover-width justify-center align-items-center gap-md border-box" (ngSubmit)="onSubmit()">
+            <div class="flex-column flex-item-90-pct cover-width justify-center align-items-center gap-md">
+                <div class="flex flow-column gap-md cover-width border-round-sm" style="border: var(--basecss-primary-color) dashed 5px;background-color:#ea580c10;">
+                    <div class="flex-item-100-pct cover-width justify-center align-items-center border-box" style="padding: 3em;">
+                        <div class="flex flow-column gap-md cover-width justify-center align-items-center">
+                            <div class="flex-row flex-column-for-medium-down flex-item-50-pct cover-width text-center gap-sm">
+                                <label for="loginId" class="flex-item-40-pct font-lg bold">Login ID:</label>
+                                <input id="loginId" type="text" class="padding-lg input-field font-lg border-box" style="height:40px;" formControlName="loginId"/>
+                            </div>
+                            <div class="flex-row flex-column-for-medium-down flex-item-50-pct cover-width text-center gap-sm">
+                                <label for="password" class="flex-item-40-pct font-lg bold">Password:</label>
+                                <input id="password" type="password" class="padding-lg input-field font-lg border-box" style="height:40px;" formControlName="password"/>
+                            </div>
+                            <div class="flex-item-50-pct cover-width text-center">
+                                <button type="submit" [disabled]="!formGroupLogin.valid" class="button-rounded margin-lr-sm border btn btn-primary" style="--button-rounded-padding:0.25em 0.5em;border-radius: 0.25em;">LOG&nbsp;IN</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+    </div>
+</div>

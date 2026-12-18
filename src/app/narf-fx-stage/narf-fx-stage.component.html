@@ -1,0 +1,13 @@
+<div #fxStage [class]="stageCssClass()" [style]="stageCssStyle()">
+    <div class="flex flow-column justify-center align-items-center -circle -bg-white" style="height:20rem;">
+        <div class="flex-item-95-pct text-center" style="height:7rem;">
+            <div class="fa-3x">
+                <i [class]="iconPack() + ' ' + iconStyle() + ' ' + iconName() + ' anim-pulse run ' + iconCssClass()" [style]="'color:' + iconColor() + ';font-size:' + iconSize() + ';' + iconCssStyle()"></i>
+                <i [class]="iconSecondaryPack() + ' ' + iconSecondaryStyle() + ' ' + iconSecondaryName() + ' relative ' + ' anim-fade-out opacity-0 run ' + iconSecondaryCssClass()" [style]="'--anim-fade-out-duration:2s;margin-top:-5rem;margin-left:-7rem;color:' + iconSecondaryColor() + ';font-size:' + iconSecondarySize() + ';' + iconSecondaryCssStyle()"></i>
+            </div>
+        </div>
+        <div class="flex-item-5-pct text-center">
+            <span class="font-xxxlg bold anim-fade-in run" style="color:var(--basecss-secondary-color);">{{ mainCaption() }}</span>
+        </div>
+    </div>
+</div>

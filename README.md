@@ -1,36 +1,59 @@
-# Introduction 
+# LoudninjaNarf
 
-This is an Angular app template with MSAL (Azure AD) authentication installed. This app template is reponsive with full layout and pages already in place; along with Angular Material UI components.
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
 
-# Getting Started
+## Development server
 
-# Installation
+To start a local development server, run:
 
-WARNING: If this template is going into a OneDrive synced folder-- pause OneDrive, until such a time when you won't be developing with this template. Otherwise, you may cause corrupted tag pointers in the files (use: chkdsk C: /f /r to resolve them)
+```bash
+ng serve
+```
 
-1. Run the 'npm-install.bat' to build the 'node_modules'
-2. Use the 'ng-serve.bat' file to run the web application
-3. Open a web browser to: 'http://localhost:4200'
+Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
 
-# Further items
+## Code scaffolding
 
-For production and Azure AD authentication: 
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
 
-Create a web app in the Azure portal, define the redirect URLs. Then in the app.module.ts file, enter the web app's "clientId", and redirect URLs into the "MsalModule.forRoot" method call.
+```bash
+ng generate component component-name
+```
 
-Otherwise, the template will use the "Workplace" app parameters; and will work fine for running on the http://localhost:4200/ URL.
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
 
-# Software dependencies
+```bash
+ng generate --help
+```
 
-Angular Material 15
-MSAL 2.x
-rmdcss 0.0.80
-rmdjs 0.0.13
+## Building
 
-# Build and Test
+To build the project run:
 
-To build for production and to publish, use:
+```bash
+ng build
+```
 
-ng-build.bat (or 'ng build' in the command line)
+This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
-(the built files will be in the \dist folder)
+## Running unit tests
+
+To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+
+```bash
+ng test
+```
+
+## Running end-to-end tests
+
+For end-to-end (e2e) testing, run:
+
+```bash
+ng e2e
+```
+
+Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+
+## Additional Resources
+
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

@@ -1,0 +1,256 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+$custom-typography: mat.define-typography(
+  (
+    plain-family: 'neulis-neue',
+    brand-family: 'neulis-neue',
+    bold-weight: 900,
+    medium-weight: 400,
+    regular-weight: 300,
+  )
+);
+
+$theme: mat.define-theme(
+  (
+    color: (
+      theme-type: light,
+      primary: mat.$cyan-palette,
+      tertiary: mat.$orange-palette,
+    ),
+    typography: (
+      plain-family: 'neulis-neue',
+      brand-family: 'neulis-neue',
+      bold-weight: 900,
+      medium-weight: 400,
+      regular-weight: 300,
+    ),
+    density: (
+      scale: -1,
+    ),
+  )
+);
+
+:root {
+  @include mat.tooltip-overrides(
+    (
+      container-color: var(--basecss-secondary-color),
+      container-shape: 16px,
+    )
+  );
+
+  @include mat.table-overrides(
+    (
+      /*background-color: #fff,*/ header-container-height: 16px,
+      row-item-container-height: 16px,
+    )
+  );
+}
+
+html {
+  @include mat.core-theme($theme);
+  @include mat.all-component-themes($theme);
+  // @include mat.all-component-typographies($custom-typography);
+  @include mat.typography-hierarchy($theme);
+}
+
+body {
+  // Default the application to a light color theme. This can be changed to
+  // `dark` to enable the dark color theme, or to `light dark` to defer to the
+  // user's system settings.
+  color-scheme: light;
+
+  // Set a default background, font and text colors for the application using
+  // Angular Material's system-level CSS variables. Learn more about these
+  // variables at https://material.angular.dev/guide/system-variables
+  background-color: #fff;
+  // color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+
+  // Reset the user agent margin.
+  margin: 0;
+}
+
+narf-view-data {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+narf-view-entity-detail {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+narf-view-data .mat-mdc-header-row {
+  min-height: 2em;
+  max-height: 2em;
+}
+
+page-not-found {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+// .mat-mdc-header-row, .mat-mdc-row {
+//   min-height: 2em;
+//   max-height: 2em;
+// }
+
+.mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.mat-mdc-dialog-surface {
+  box-sizing: border-box !important;
+  padding: 1rem !important;
+  border-radius: 10px !important;
+}
+
+.cdk-overlay-backdrop {
+  -webkit-backdrop-filter: blur(var(--base-modal-overlay-backdrop-filter-blur, 5px));
+  backdrop-filter: blur(var(--base-modal-overlay-backdrop-filter-blur, 5px));
+}
+
+.mdc-text-field {
+  height: 68px !important;
+}
+
+.ng-valid[required],
+.ng-valid.required {
+  border-left: 5px solid #ccc; /* #42A948; */ /* green */
+}
+
+.ng-invalid:not(form) {
+  border-left: 5px solid #a94442; /* red */
+}
+
+.mat-select.ng-invalid:not(form) {
+  border-left: 0px solid transparent;
+}
+
+.mat-mdc-form-field {
+  width:100%;
+  box-shadow: 1px 1px 1px 1px #ccc;
+}
+
+.alert div {
+  background-color: #fed3d3;
+  color: #820000;
+  padding: 0.125rem;
+  margin-bottom: 0.125rem;
+}
+
+app-home-dashboard {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: 'Neulis Neue', 'Helvetica Neue', sans-serif;
+}
+
+button {
+  font-family: 'Neulis Neue', 'Helvetica Neue', sans-serif;
+  background-color: var(--basecss-secondary-color);
+  color: #fff;
+  border: none;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.modal-overlay-entity-create {
+  display: none;
+  position: absolute;
+  z-index: 2;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  height: 100%;
+  -webkit-backdrop-filter: blur(var(--base-modal-overlay-backdrop-filter-blur, 5px));
+  backdrop-filter: blur(var(--base-modal-overlay-backdrop-filter-blur, 5px));
+  background-color: var(
+    --base-modal-overlay-background-color,
+    var(--base-default-modal-overlay-background-color, #ffffff77)
+  );
+}
+
+.working-overlay-entity-create {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  height: 100%;
+  flex-flow: column;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  background-color: var(
+    --base-working-overlay-background-color,
+    var(--base-default-working-overlay-background-color, transparent)
+  );
+}
+
+.mat-column-view-table-column-DocumentId {
+  width: 1em;
+  min-width: 1em;
+  max-width: 1em;
+}
+
+.mat-column-view-table-column-ContactId {
+  width: 1em;
+  min-width: 1em;
+  max-width: 1em;
+}
+
+.mat-column-view-search-table-column-Name {
+  min-width: 15em;
+}
+
+mat-header-cell.cdk-column-view-search-table-column-Name {
+  min-width: 17.5em;
+}
+
+.mat-column-view-search-table-column-AccountName {
+  min-width: 15em;
+}
+
+mat-header-cell.cdk-column-view-search-table-column-AccountName {
+  min-width: 17.5em;
+}
+
+.mat-column-view-search-table-column-DepartmentDisplayName {
+  min-width: 15em;
+}
+
+mat-header-cell.cdk-column-view-search-table-column-DepartmentDisplayName {
+  min-width: 17.5em;
+}
+
+.mode--modal-entity-create .modal-overlay-entity-create,
+.mode--modal-entity-create .working-overlay-entity-create {
+  display: block;
+}
