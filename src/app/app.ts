@@ -439,6 +439,8 @@ export class App extends NarfBaseComponent {
 
   public getRouterState(outlet: any = null) {
 
+    var self = this;
+
     // console.debug('getRouterState: ' + outlet.activatedRouteData['viewTemplate']);
     // return outlet.activatedRouteData['viewTemplate'];
 
@@ -446,7 +448,9 @@ export class App extends NarfBaseComponent {
       this._renderer.addClass(this.body_interior.nativeElement, 'run');
 
       setTimeout(() => {
-        this._renderer.removeClass(this.body_interior.nativeElement, 'run');
+        if(self.body_interior && self.body_interior.nativeElement) {
+          this._renderer.removeClass(self.body_interior.nativeElement, 'run');
+        }
       }, 250);
     }
 
@@ -563,13 +567,15 @@ initMsal(): void {
               )};
 
               let account = authenticationResult.account,
+              authResult = authenticationResult,
+              payload: any = result.payload || {},
               record: any = {
-                tenantId: account.tenantId,
-                homeAccountId: account.homeAccountId,
-                localAccountId: account.localAccountId,
-                username: account.username,
-                displayName: account.name,
-                principalName: account.username,
+                tenantId: account ? account.tenantId : payload.tenantId,
+                homeAccountId: account ? account.homeAccountId : payload.homeAccountId,
+                localAccountId: account ? account.localAccountId : payload.localAccountId,
+                username: account ? account.username : payload.username,
+                displayName: account ? account.name : payload.name,
+                principalName: account ? account.username : payload.username,
                 stateStatusCode: 'ACTIVE'
               };
 
@@ -612,7 +618,7 @@ initMsal(): void {
 
               // Account added or removed
 
-              alert('(app.component.ts) account added or removed');
+              // alert('(app.component.ts) account added or removed');
 
               if (this.msalService.instance.getAllAccounts().length === 0) {
                 // Account logged out in a different tab, redirect to homepage
@@ -723,8 +729,6 @@ initMsal(): void {
     //     // handle error
     // }
   }
-
-
 
   getViewTemplate(): TemplateRef<any> {
     if(this.viewTemplate) {

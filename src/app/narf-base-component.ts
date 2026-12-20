@@ -158,7 +158,7 @@ export abstract class NarfBaseComponent extends BaseComponent implements Unsaved
     }
 
     public override get userDisplayName(): string {
-        return super.userDisplayName
+        return !this.activeUser ? (this._msalService.instance.getActiveAccount()?.name!) : super.userDisplayName;
     }
 
     public override get storage(): BaseStorage {

@@ -1,4 +1,7 @@
 <dialog-generic></dialog-generic>
+
+<narf-fx-stage #fxStageCompleteYay mainCaption="Completed!"></narf-fx-stage>
+
 <ng-template #dialogTemplateTeamMemberSearch>
     <h2 #dialogTitle matDialogTitle class="dialog-generic-title"></h2>
     <mat-dialog-content class="no-overflow">
@@ -228,7 +231,7 @@
             @if(form.mode()=='RECORD_EDIT') {
             <div id="narf_status_container" class="flex flow-row flex-column-for-medium-down gap-md-for-medium-down justify-space-between">
                 <div class="relative padding-sm center-for-medium-down" style="width:150px;height:30px;margin-top:-35px;-margin-left:-25px;opacity:1.0;">
-                    <div [ngClass]="(_workingRecord.stateStatusCode=='PENDING' ? 'bg-orange' : 'bg-green') + ' border-round-sm cover-width padding-md border-box text-center'" style="-text-indent:5px;line-height: 1.5em;">
+                    <div [ngClass]="(_workingRecord.stateStatusCode=='PENDING' ? 'bg-orange' : _workingRecord.stateStatusCode=='ACTIVE' ? 'bg-green' : 'bg-grey') + ' border-round-sm cover-width padding-md border-box text-center'" style="-text-indent:5px;line-height: 1.5em;">
                         <span class="font-lg bold white">{{ _workingRecord.stateStatusCode }}</span>
                     </div>
                 </div>
@@ -560,8 +563,10 @@
                         </div>
                     </div>
                 </div>
-                <div class="flex flow-column gap-xsm cover-width-60-pct cover-width-for-small-down center" *ngIf="_workingRecord.assigneeDepartmentId != '' && form.stateStatus()=='READY'">
-                    @if(!_Util.isEmptyResultset(_systemAccessOptions())) {
+                <!-- _workingRecord.assigneeDepartmentId != '' && -->
+                @if(form.stateStatus()=='READY') {
+                <div class="flex flow-column gap-xsm cover-width-60-pct cover-width-for-small-down center">
+                    @if(!_Util.isEmptyResultset(_systemAccessOptions()) || !_Util.isEmptyResultset(_workingRecord.systemAccessOptions())) {
                     @for(option of _workingRecord.systemAccessOptions() | keyvalue; track $index) {
                         @if($any(option).value.visible==true) {
                         <ng-container>
@@ -579,6 +584,7 @@
                         }
                     }
                 </div>
+                }
                 <div class="cover-width">
                     <img src="images/hr-grey-fade.png" class="cover-width margin-tb-xlg" style="height:2px;" />
                 </div>
@@ -648,7 +654,7 @@
                 </div>
                 <div class="cover-width-60-pct center">
                     <div class="flex flow-row flex-column-for-medium-down align-items-center">
-                        <div class="flex-item-90-pct font-md text-left border-round-md padding-sm">
+                        <div class="flex-item-90-pct cover-width font-md text-left border-round-md padding-sm">
                             <textarea id="narf_email_group_membership" name="narf_email_group_membership" class="cover-width borderbox" style="font-family: sans-serif;" rows="4" maxlength="1000" [(ngModel)]="_workingRecord.emailGroupMembership"></textarea>
                         </div> 
                     </div>
@@ -662,7 +668,7 @@
                 </div>
                 <div class="cover-width-60-pct center">
                     <div class="flex flow-row flex-column-for-medium-down align-items-center">
-                        <div class="flex-item-90-pct font-md text-left border-round-md padding-sm">
+                        <div class="flex-item-90-pct cover-width font-md text-left border-round-md padding-sm">
                             <textarea id="narf_sharepoint_folders" name="narf_sharepoint_folders" class="cover-width borderbox" style="font-family: sans-serif;" rows="4" maxlength="1000" [(ngModel)]="_workingRecord.sharePointFolders"></textarea>
                         </div> 
                     </div>

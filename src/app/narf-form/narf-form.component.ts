@@ -47,6 +47,8 @@ import { NarfBaseComponent } from '../narf-base-component';
 import { NarfService } from '../service/narf.service';
 import { AuthenticationService } from '../auth';
 
+import { NarfFxStageComponent } from '../narf-fx-stage/narf-fx-stage.component';
+
 import { AutoTriggerDirective } from '../auto-trigger.directive';
 import { MatRippleHoverDirective } from '../mat-ripple-hover.directive';
 
@@ -64,7 +66,7 @@ export class FormState {
 
 @Component({
   selector: 'app-narf-form',
-   imports: [CommonModule, RouterModule, MatInputModule, MatProgressSpinner, MatTooltip, MatDatepicker, MatDatepickerInput, MatDatepickerToggle, MatNativeDateModule, MatSelect, MatOption, MatFormField, MatFormFieldModule, MatRadioButton, MatCheckbox, MatRadioGroup, MatRadioModule, MatRippleHoverDirective, DialogGenericComponent, MatDialogContent, MatDialogActions, MatDialogClose, FormsModule, ReactiveFormsModule, MatSortHeader, MatHeaderCell, MatHeaderCellDef, MatHeaderRowDef, MatRowDef, MatHeaderRow, MatFooterRow, MatRow, MatCell, MatTable, MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelContent, MatExpansionPanelTitle, MatRippleModule, MatColumnDef, MatCellDef, MatLabel, AutoTriggerDirective],
+   imports: [CommonModule, RouterModule, NarfFxStageComponent, MatInputModule, MatProgressSpinner, MatTooltip, MatDatepicker, MatDatepickerInput, MatDatepickerToggle, MatNativeDateModule, MatSelect, MatOption, MatFormField, MatFormFieldModule, MatRadioButton, MatCheckbox, MatRadioGroup, MatRadioModule, MatRippleHoverDirective, DialogGenericComponent, MatDialogContent, MatDialogActions, MatDialogClose, FormsModule, ReactiveFormsModule, MatSortHeader, MatHeaderCell, MatHeaderCellDef, MatHeaderRowDef, MatRowDef, MatHeaderRow, MatFooterRow, MatRow, MatCell, MatTable, MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelContent, MatExpansionPanelTitle, MatRippleModule, MatColumnDef, MatCellDef, MatLabel, AutoTriggerDirective],
   templateUrl: './narf-form.component.html',
   styleUrls: ['./narf-form.component.css']
 })
@@ -108,6 +110,8 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
   @ViewChild('animModalCloud', {static: true}) animModalCloud!: ElementRef;
 
   @ViewChild(MatRadioGroup, { static: false }) emailAddressDomainRadioGroup!: MatRadioGroup;
+
+  @ViewChild('fxStageCompleteYay', {static: true}) fxStageCompleteYay!: NarfFxStageComponent;
 
   dateClass: MatCalendarCellClassFunction<Date> = (cellDate, view) => {
     // Only highligh dates inside the month view.
@@ -496,11 +500,13 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
         if(!Util.isEmptyResultset(result)) {
           for(let i: number=0; i < result.length; i++) {
             let option: any = result[i],
-            optionsRef = self._workingRecord.systemAccessOptions();
-            optionsRef[option.systemAccessOptionId]['visible'] = true;
-            optionsRef[option.systemAccessOptionId]['checked'] = true;
-            self._workingRecord.systemAccessOptions.set(optionsRef);
+            workingOptionsRef = self._workingRecord.systemAccessOptions();
+            workingOptionsRef[option.systemAccessOptionId]['visible'] = true;
+            workingOptionsRef[option.systemAccessOptionId]['checked'] = true;
+            self._workingRecord.systemAccessOptions.set(workingOptionsRef);
           }
+
+          self.form.stateStatus.set('READY');
 
           // if(self.form.mode == 'REQUEST_CHANGE' || self.form.mode == 'REQUEST_DELETE') {
           //   for(let optionId in self._workingRecord.systemAccessOptions) {
@@ -511,13 +517,18 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
         }
 
         this.getSystemAccessOptions({ department_id: self._workingRecord.assigneeDepartmentId }).subscribe(result => {
+          self.form.stateStatus.set('LOADING');
+          
           if(!Util.isEmptyResultset(result)) {
+            let workingOptionsRef = self._workingRecord.systemAccessOptions();
             for(let j: number=0; j < result.length; j++) {
               let departmentOption: any = result[j];
-              let optionsRef = self._workingRecord.systemAccessOptions();
-              optionsRef[departmentOption.systemAccessOptionId]['visible'] = true;
-              self._workingRecord.systemAccessOptions.set(optionsRef);
+              if(departmentOption.systemAccessOptionId in workingOptionsRef || this.form.mode() == 'RECORD_EDIT') {
+                workingOptionsRef[departmentOption.systemAccessOptionId]['visible'] = true;
+                console.debug(`setting ${departmentOption.systemAccessOptionId} to true`);
+              }
             }
+            self._workingRecord.systemAccessOptions.set(workingOptionsRef);
           }
 
           this.form.stateStatus.set('READY');
@@ -545,7 +556,7 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
         this._workingRecord.additionalRequests = '';
         this._workingRecord.emailGroupMembership = '';
         this._workingRecord.sharePointFolders = '';
-        
+
         // for(let optionId in this._workingRecord.systemAccessOptions) {
         //   let opt: any = this._workingRecord.systemAccessOptions[optionId];
         //   opt.checked = false;
@@ -658,15 +669,6 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
   _initData(): void {
     var self = this;
 
-    let callbackError: Function = (err: any) => {
-      console.debug(err);
-      let dialog_error = this._dialog.get('INFO', null, 'Whoops, we got an error:' +  err.message);
-      dialog_error.Ref.afterClosed().subscribe(result => {
-        if(result) {
-        }
-      });
-    };
-
     this.getDepartments().subscribe(result => {
       self._departments = result;
     });
@@ -707,7 +709,6 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
     if(!radios || radios.length < 1) {
       return;
     }
-
 
     this.emailAddressDomainRadioGroup.selected = radios[0];
     this.emailAddressDomainRadioGroup.value = this._workingRecord.emailAddressDomain;
@@ -770,6 +771,7 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
 
   _resetForm(formMode: string = ''): void {
     this._resetUI();
+    this._initData();
     this._resetFormFields();
     this._resetLoadedRecord();
     this._setFormMode(formMode);
@@ -803,8 +805,10 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
 
     for(let m in options) {
       let option: any = options[m];
-      optionsRef[option.systemAccessOptionId]['checked'] = false;
-      optionsRef[option.systemAccessOptionId]['visible'] = false;
+      if(option.systemAccessOptionId in optionsRef) {
+        optionsRef[option.systemAccessOptionId]['checked'] = false;
+        optionsRef[option.systemAccessOptionId]['visible'] = false;
+      }
     }
     this._workingRecord.systemAccessOptions.set(optionsRef);
 
@@ -1474,16 +1478,20 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
       console.debug('createRequest: record:');
       console.debug(record);
 
-      for(let m in record.systemAccessOptions) {
-        let option: any = record.systemAccessOptions[m];
+      let optionsRef: any = record.systemAccessOptions();
+
+      for(let m in optionsRef) {
+        let option: any = optionsRef[m];
 
         if(!option.checked) {
-          delete record.systemAccessOptions[m];
+          delete optionsRef[m];
           continue;
         }
 
         // systemAccessOptions[option.systemAccessOptionId] = Util.clone(option);
       }
+
+      record.systemAccessOptions = optionsRef;
 
       console.debug('createRequest\'s: systemAccessOptions ---');
       console.debug(record);
@@ -1518,20 +1526,23 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
       console.debug(this._httpOptions);
 
       self._narfService.postRaw(environment.apiConfig.narfApiUri + 'narf/createaccessrequest', record, this._httpOptions, callbackError).subscribe(resp => {
+
         setTimeout(() => {
           self._hideModal();
           
           if(resp) {
-            // this.stageAnimation.show({ duration: 4500 });
+            
+            self.openFxStageCompleted();
 
             setTimeout(()=> {
               if(self.form.mode().indexOf('REQUEST_') == 0) {
                 self._resetForm();
                 self.form.mode.set('');
+                self.closeFxStage();
               }
             }, 2000);
           }
-        }, 5000);
+        }, 3000);
       });
     }
   });
@@ -1581,9 +1592,11 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
             console.debug(resp);
 
             if(resp) {
-              // this.stageAnimation.show({ duration: 3500 });
+              this.openFxStageCompleted();
 
               setTimeout(()=> {
+                this.closeFxStage();
+
                 // for request records
                 if(self.form.mode().indexOf('REQUEST_') == 0) {
                   self._resetForm();
@@ -1597,11 +1610,27 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
                   self.selectAccessRecord(record);
                   self._applyUI();
                 }
-              }, 2000);
+
+              }, 5000);
             }
           }, 5000);
         });
       }
     });
   }
+
+  openFxStageCompleted(): void {
+    console.debug('opening fx stage');
+    this.fxStageCompleteYay.iconName.set('fa-circle-check');
+    this.fxStageCompleteYay.mainCaption.set('Completed!');
+    this.fxStageCompleteYay.open();
+  }
+
+  closeFxStage(): void {
+    console.debug('closing fx stage');
+    setTimeout(() => {
+      this.fxStageCompleteYay.close();
+    }, 4000);
+  }
+
 }

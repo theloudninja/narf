@@ -73,8 +73,11 @@ export class NarfFxStageComponent {
   }
 
   open() {
-    this.stageCssClass.set(this.stageCssClass().replace('hide', ''));
-    this.iconCssClass.set(this.iconCssClass().replace('hide', ''));
+    let css = this.stageCssClass();
+    this.stageCssClass.set(css.replace('hide', ''));
+
+    css = this.iconCssClass();
+    this.iconCssClass.set(css.replace('hide', ''));
   }
   
   close() {

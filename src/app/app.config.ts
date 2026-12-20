@@ -11,7 +11,7 @@ const msalGuardConfig: MsalGuardConfiguration = {
   authRequest: {
     scopes: env.msalConfig.SCOPES,
   },
-  loginFailedRoute: '/login-failed',
+  loginFailedRoute: '/',
 };
 
 export function MSALInstanceFactory(): IPublicClientApplication {
@@ -19,7 +19,7 @@ export function MSALInstanceFactory(): IPublicClientApplication {
     auth: {
       clientId: env.msalConfig.CLIENT_ID,
       authority: 'https://login.microsoftonline.com/' + env.msalConfig.TENANT_ID + '/',
-      redirectUri: env.msalConfig.REDIRECT_URI,
+      redirectUri: env.msalConfig.AUTH_URI,
     },
   });
 }

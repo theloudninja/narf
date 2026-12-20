@@ -169,12 +169,12 @@
                 <div #userInfoDropdown class="absolute border-round-sm bg-fff shadowed-sm-light hide" style="width:10em;min-width:10em;height:10em;margin-top:3.5em;margin-left:-3em;z-index:1100;" (mouseleave)="hideElement(userInfoDropdown)">
                     <div class="flex flow-column cover padding-sm border-box">
                         <div class="flex-item-5-pct padding-tb-sm rule-bottom">
-                            <span class="grey-777">{{ this.userDisplayName }}</span>
+                            <span class="grey-777">{{ userDisplayName }}</span>
                         </div>
                         <div class="flex-item-90-pct">
                             &nbsp;
                         </div>
-                        <div class="relative flex-item-5-pct padding-tb-sm rule-top" *ngIf="isAuthenticated">
+                        <div class="relative flex-item-5-pct padding-tb-sm rule-top" *ngIf="userDisplayName">
                             <div matRippleHover class="relative font-md clickable" (click)="this.logOut()">
                                 <span>sign&nbsp;out</span>&nbsp;&nbsp;
                                 <span class="fa-sharp-duotone fa-light fa-right-from-bracket"></span>
