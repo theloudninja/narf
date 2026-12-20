@@ -31,6 +31,7 @@ import { MatFormField } from '@angular/material/form-field';
 import { MatLabel } from '@angular/material/form-field';
 import { MatTooltip } from '@angular/material/tooltip';
 import { MatRadioModule } from '@angular/material/radio';
+import { MatCheckbox } from '@angular/material/checkbox';
 import { MatDatepicker, MatDatepickerInput, MatDatepickerToggle } from '@angular/material/datepicker';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatDialogContent, MatDialogActions, MatDialogClose } from '@angular/material/dialog';
@@ -57,13 +58,13 @@ export class FormState {
   mode: WritableSignal<string> = signal('');
   modeIntent: string = '';
   changeNameVisible: boolean = false;
-  stateStatus: string = 'UNKNOWN';
+  stateStatus:  WritableSignal<string>  = signal('UNKNOWN');
   pendingCount: number = 0;
 };
 
 @Component({
   selector: 'app-narf-form',
-   imports: [CommonModule, RouterModule, MatInputModule, MatProgressSpinner, MatTooltip, MatDatepicker, MatDatepickerInput, MatDatepickerToggle, MatNativeDateModule, MatSelect, MatOption, MatFormField, MatFormFieldModule, MatRadioButton, MatRadioGroup, MatRadioModule, MatRippleHoverDirective, DialogGenericComponent, MatDialogContent, MatDialogActions, MatDialogClose, FormsModule, ReactiveFormsModule, MatSortHeader, MatHeaderCell, MatHeaderCellDef, MatHeaderRowDef, MatRowDef, MatHeaderRow, MatFooterRow, MatRow, MatCell, MatTable, MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelContent, MatExpansionPanelTitle, MatRippleModule, MatColumnDef, MatCellDef, MatLabel, AutoTriggerDirective],
+   imports: [CommonModule, RouterModule, MatInputModule, MatProgressSpinner, MatTooltip, MatDatepicker, MatDatepickerInput, MatDatepickerToggle, MatNativeDateModule, MatSelect, MatOption, MatFormField, MatFormFieldModule, MatRadioButton, MatCheckbox, MatRadioGroup, MatRadioModule, MatRippleHoverDirective, DialogGenericComponent, MatDialogContent, MatDialogActions, MatDialogClose, FormsModule, ReactiveFormsModule, MatSortHeader, MatHeaderCell, MatHeaderCellDef, MatHeaderRowDef, MatRowDef, MatHeaderRow, MatFooterRow, MatRow, MatCell, MatTable, MatExpansionPanel, MatExpansionPanelHeader, MatExpansionPanelContent, MatExpansionPanelTitle, MatRippleModule, MatColumnDef, MatCellDef, MatLabel, AutoTriggerDirective],
   templateUrl: './narf-form.component.html',
   styleUrls: ['./narf-form.component.css']
 })
@@ -172,8 +173,8 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
   _searchTeamMembersResults: WritableSignal<any[]> = signal([]);
   _searchAccessRecordsResults: WritableSignal<any[]> = signal([]);
 
-  _systemAccessOptions: any = {};
-
+  _systemAccessOptions: WritableSignal<any> = signal({});
+  
   // _emailDomainOptions: any = {
   //   'princehawaii.com': { id: 'princehawaii.com', displayName: '@princehawaii.com' },
   //   'princewaikiki.com': { id: 'princewaikiki.com', displayName: '@princewaikiki.com' },
@@ -267,7 +268,7 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
     accessRecordId: '',
     recordType: '',
     companyCode: '',
-    systemAccessOptions: null,
+    systemAccessOptions: signal({}),
     accessRequests: {},
     accessRequestTypeCode: '',
     stateStatusCode: '',
@@ -318,24 +319,28 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
     onDepartmentChanged: (event:any): void => {
       var self = this;
 
-      this.form.stateStatus = 'LOADING';
+      this.form.stateStatus.set('LOADING');
 
       this.getSystemAccessOptions({ department_id: this._workingRecord.assigneeDepartmentId }).subscribe(result => {
 
-        for(let m in self._workingRecord.systemAccessOptions) {
-          let option = self._workingRecord.systemAccessOptions[m];
+        // DEBUG
+        // alert(result.length);
+
+        let options = self._workingRecord.systemAccessOptions();
+        for(let m in options) {
+          let option = options[m];
           option['visible'] = false;
         }
 
         result.forEach((option: any) => {
-          self._workingRecord.systemAccessOptions[option.systemAccessOptionId]['visible'] = true;
+          options[option.systemAccessOptionId]['visible'] = true;
         });
 
-        this.form.stateStatus = 'READY';
+        this.form.stateStatus.set('READY');
       });
 
       console.debug('onDepartmentChanged:');
-      console.debug(self._workingRecord.systemAccessOptions);
+      console.debug(self._workingRecord.systemAccessOptions());
     }
   }
 
@@ -369,24 +374,24 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
     // Object.assign(this.form, this.formDefault);
 
     this.onNewAccessRecordSubscription = this.onNewAccessRecord.subscribe(() => {
-      this.form.stateStatus = 'LOADING';
+      this.form.stateStatus.set('LOADING');
       this._resetForm();
       this._setFormMode('REQUEST_CREATE');
       this._workingRecord.accessRequestTypeCode = 'NEW';
       this._workingRecord.companyCode = 'KRH';
-      this.form.stateStatus = 'READY';
+      this.form.stateStatus.set('READY');
     });
 
     
     this.onSelectAccessRecordSubscription = this.onSelectAccessRecord.subscribe((record: any) => {
-      this.form.stateStatus = 'LOADING';
+      this.form.stateStatus.set('LOADING');
       this._resetForm();
       this._setFormMode(this.form.modeIntent);
     });
 
 
     this.onSelectTeamMemberSubscription = this.onSelectTeamMember.subscribe((record: any) => {
-      this.form.stateStatus = 'LOADING';
+      this.form.stateStatus.set('LOADING');
       this._resetForm();
       this._setFormMode(this.form.modeIntent);
     });
@@ -481,7 +486,7 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
         }, 1000);
       }
 
-      this.form.stateStatus = 'LOADING';
+      this.form.stateStatus.set('LOADING');
 
       // get and assign options just for the access record
       this.getSystemAccessOptions({ access_record_id: record.accessRecordId }).subscribe(result => {
@@ -490,9 +495,11 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
 
         if(!Util.isEmptyResultset(result)) {
           for(let i: number=0; i < result.length; i++) {
-            let option: any = result[i];
-            self._workingRecord.systemAccessOptions[option.systemAccessOptionId]['visible'] = true;
-            self._workingRecord.systemAccessOptions[option.systemAccessOptionId]['checked'] = true;
+            let option: any = result[i],
+            optionsRef = self._workingRecord.systemAccessOptions();
+            optionsRef[option.systemAccessOptionId]['visible'] = true;
+            optionsRef[option.systemAccessOptionId]['checked'] = true;
+            self._workingRecord.systemAccessOptions.set(optionsRef);
           }
 
           // if(self.form.mode == 'REQUEST_CHANGE' || self.form.mode == 'REQUEST_DELETE') {
@@ -507,11 +514,13 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
           if(!Util.isEmptyResultset(result)) {
             for(let j: number=0; j < result.length; j++) {
               let departmentOption: any = result[j];
-              self._workingRecord.systemAccessOptions[departmentOption.systemAccessOptionId]['visible'] = true;
+              let optionsRef = self._workingRecord.systemAccessOptions();
+              optionsRef[departmentOption.systemAccessOptionId]['visible'] = true;
+              self._workingRecord.systemAccessOptions.set(optionsRef);
             }
           }
 
-          this.form.stateStatus = 'READY';
+          this.form.stateStatus.set('READY');
         });
 
       });
@@ -544,7 +553,7 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
         // this._workingRecord.systemAccessOptions = {};
       }
       
-      this.form.stateStatus = 'READY';
+      this.form.stateStatus.set('READY');
     });
 
 
@@ -663,21 +672,21 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
     });
 
     this.getSystemAccessOptions().subscribe(result => {
-      self._systemAccessOptions = {};
-      self._workingRecord.systemAccessOptions = {};
+      let options: any = {};
+      self._systemAccessOptions.set({});
+      self._workingRecord.systemAccessOptions.set({});
 
       for(let i: number = 0; i < result.length; i++) {
         let option: any = result[i];
-        self._systemAccessOptions[option.systemAccessOptionId] = {};
-        self._systemAccessOptions[option.systemAccessOptionId] = option;
-        self._systemAccessOptions[option.systemAccessOptionId]['checked'] = false;
-        self._systemAccessOptions[option.systemAccessOptionId]['visible'] = false;
-
-        self._workingRecord.systemAccessOptions[option.systemAccessOptionId] = {};
-        self._workingRecord.systemAccessOptions[option.systemAccessOptionId] = option;
-        self._workingRecord.systemAccessOptions[option.systemAccessOptionId]['checked'] = false;
-        self._workingRecord.systemAccessOptions[option.systemAccessOptionId]['visible'] = false;
+        options[option.systemAccessOptionId] = {};
+        options[option.systemAccessOptionId] = option;
+        options[option.systemAccessOptionId]['checked'] = false;
+        options[option.systemAccessOptionId]['visible'] = false;
       }
+
+      self._systemAccessOptions.set(options);
+      self._workingRecord.systemAccessOptions.set(JSON.parse(JSON.stringify(options)));
+      //self._workingRecord.systemAccessOptions.set(JSON.parse(JSON.stringify(self._systemAccessOptions())));
 
       // console.debug('_initData: getSystemAccessOptions():');
       // console.debug(self._systemAccessOptions);
@@ -787,11 +796,17 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
 
     this._workingRecord.accessRequests = {};
 
-    for(let m in this._systemAccessOptions) {
-      let option: any = this._systemAccessOptions[m];
-      this._workingRecord.systemAccessOptions[option.systemAccessOptionId]['checked'] = false;
-      this._workingRecord.systemAccessOptions[option.systemAccessOptionId]['visible'] = false;
+    let options: any = {},
+    optionsRef = this._workingRecord.systemAccessOptions();
+
+    options = this._systemAccessOptions();
+
+    for(let m in options) {
+      let option: any = options[m];
+      optionsRef[option.systemAccessOptionId]['checked'] = false;
+      optionsRef[option.systemAccessOptionId]['visible'] = false;
     }
+    this._workingRecord.systemAccessOptions.set(optionsRef);
 
     if(msalAccount) {
       if('name' in msalAccount) {

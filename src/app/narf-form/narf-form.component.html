@@ -560,18 +560,24 @@
                         </div>
                     </div>
                 </div>
-                <div class="flex flow-column gap-xsm cover-width-60-pct cover-width-for-small-down center" *ngIf="_workingRecord.assigneeDepartmentId != '' && form.stateStatus=='READY'">
-                    <ng-container *ngFor="let option of _systemAccessOptions | keyvalue">
-                        <ng-container *ngIf="$any(option).value.visible==true">
+                <div class="flex flow-column gap-xsm cover-width-60-pct cover-width-for-small-down center" *ngIf="_workingRecord.assigneeDepartmentId != '' && form.stateStatus()=='READY'">
+                    @if(!_Util.isEmptyResultset(_systemAccessOptions())) {
+                    @for(option of _workingRecord.systemAccessOptions() | keyvalue; track $index) {
+                        @if($any(option).value.visible==true) {
+                        <ng-container>
                             <div class="flex flow-row gap-xsm justify-center align-items-center hover-background-color cursor-pointer anim-fade-in active" style="--hover-background-color-color:#cce4fb;">
                             <!--  + getAccessRequestCssClassList('SYSTEM_ACCESS_OPTION', $any(option).value.systemAccessOptionCode, _workingRecord.accessRequestListVersion) -->
                                 <div [ngClass]="'flex-item-1'">
-                                    <mat-checkbox [name]="'narf_system_access_option_' + $any(option).value.systemAccessOptionId" [ngClass]="'border-round-md ' + getAccessRequestCssClassList('SYSTEM_ACCESS_OPTION', $any(option).value.systemAccessOptionCode)" value="$any(option).value.systemAccessOptionId" [(ngModel)]="_workingRecord.systemAccessOptions[$any(option).value.systemAccessOptionId].checked"></mat-checkbox>{{ $any(option).value.displayName }}
+                                    <mat-checkbox [name]="'narf_system_access_option_' + $any(option).value.systemAccessOptionId" [ngClass]="'border-round-md ' + getAccessRequestCssClassList('SYSTEM_ACCESS_OPTION', $any(option).value.systemAccessOptionCode)" value="$any(option).value.systemAccessOptionId" [(ngModel)]="_workingRecord.systemAccessOptions()[$any(option).value.systemAccessOptionId].checked">
+                                        {{ $any(option).value.displayName }}
+                                    </mat-checkbox>
                                     <!-- input [name]="'narf_system_access_option_' + $any(option).value.systemAccessOptionId" [value]="$any(option).value.systemAccessOptionId" type="checkbox" [checked]="_workingRecord.hasSystemAccessOption($any(option).value)" -->
                                 </div>
                             </div>
                         </ng-container>
-                    </ng-container>
+                        }
+                        }
+                    }
                 </div>
                 <div class="cover-width">
                     <img src="images/hr-grey-fade.png" class="cover-width margin-tb-xlg" style="height:2px;" />
@@ -643,7 +649,7 @@
                 <div class="cover-width-60-pct center">
                     <div class="flex flow-row flex-column-for-medium-down align-items-center">
                         <div class="flex-item-90-pct font-md text-left border-round-md padding-sm">
-                            <input id="narf_email_group_membership" name="narf_email_group_membership" maxlength="1000" type="text" class="font-lg" [(ngModel)]="_workingRecord.emailGroupMembership" />
+                            <textarea id="narf_email_group_membership" name="narf_email_group_membership" class="cover-width borderbox" style="font-family: sans-serif;" rows="4" maxlength="1000" [(ngModel)]="_workingRecord.emailGroupMembership"></textarea>
                         </div> 
                     </div>
                 </div>
@@ -657,7 +663,7 @@
                 <div class="cover-width-60-pct center">
                     <div class="flex flow-row flex-column-for-medium-down align-items-center">
                         <div class="flex-item-90-pct font-md text-left border-round-md padding-sm">
-                            <input id="narf_sharepoint_folders" name="narf_sharepoint_folders" maxlength="1000" type="text" class="font-lg" [(ngModel)]="_workingRecord.sharePointFolders" />
+                            <textarea id="narf_sharepoint_folders" name="narf_sharepoint_folders" class="cover-width borderbox" style="font-family: sans-serif;" rows="4" maxlength="1000" [(ngModel)]="_workingRecord.sharePointFolders"></textarea>
                         </div> 
                     </div>
                 </div>
