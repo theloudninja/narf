@@ -579,9 +579,13 @@ initMsal(): void {
                 stateStatusCode: 'ACTIVE'
               };
 
+              this._isAuthenticatedSignal.set(true);
+
               if(account) {
                 // this._narfService.updateUserCache(record, httpOptions, this.callbackApiError.bind(this)).subscribe();
               }
+
+              this.eventHub.emitUserLoggedIn({result:record});
 
               // DEBUG
               // console.debug('msalBroadcast.msalSubject$ (EventType.LOGIN_SUCCESS):');
@@ -629,6 +633,7 @@ initMsal(): void {
 
                 // FIXME
                 this.appState.state.session['msalAccount'] = JSON.stringify(this.msalService.instance.getActiveAccount());
+                this._isAuthenticatedSignal.set(true);
 
                 // DEBUG
                 if(this.canDebug) {
@@ -643,15 +648,41 @@ initMsal(): void {
             filter(
             (status: InteractionStatus) => status === InteractionStatus.None
           ),takeUntil(this._destroying$)
-         ).subscribe(async () => {
+         ).subscribe(async (status) => {
+
+            // alert(`inprogress: ${status}`)
+
+            if(status == InteractionStatus.None) {
+              // this could be just a page refresh
+              this.activeAccount = this.msalService.instance.getActiveAccount();
+              if(this.activeAccount) {
+                this._isAuthenticatedSignal.set(true);
+                // alert('setting authenticated signal');
+              }
+            }
+            else if(status == InteractionStatus.AcquireToken) {
+            }
+            else if(status == InteractionStatus.HandleRedirect) {
+            }
+            else if(status == InteractionStatus.Logout) {
+            }
+            else if(status == InteractionStatus.Startup) {
+            }
+
+
+            this.eventHub.get('msalProgress').emit(status);
+
            if (!this.isAuthenticated) {
             // console.debug('app.component(548): msal: authenticated');
             // await this.logIn();
 
             // in progress
-            // alert('(app.component.ts) in progress');
+            // alert('(app.component.ts) in progress: ' + status);
 
             // This triggers when the interaction status changes. e.g. Rediecting when logging out.
+           }
+           else {
+            
            }
          });
 
@@ -685,6 +716,8 @@ initMsal(): void {
                 this.appState.userContext.accessToken = authenticationResult.accessToken;
                 this.appState.state.session['msalAccount'] = JSON.stringify(authenticationResult.account);
               }
+
+              this._isAuthenticatedSignal.set(true);
             };
 
 

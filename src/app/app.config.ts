@@ -11,7 +11,7 @@ const msalGuardConfig: MsalGuardConfiguration = {
   authRequest: {
     scopes: env.msalConfig.SCOPES,
   },
-  loginFailedRoute: '/',
+  loginFailedRoute: env.msalConfig.REDIRECT_URI_AFTER_LOGIN,
 };
 
 export function MSALInstanceFactory(): IPublicClientApplication {

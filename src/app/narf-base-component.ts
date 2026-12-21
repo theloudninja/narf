@@ -1,4 +1,4 @@
-import { Component, Inject, inject, Input, Output, EventEmitter, OnInit, OnDestroy, AfterContentInit, AfterViewInit, ElementRef, TemplateRef, ViewChild, Renderer2, NgModule } from '@angular/core';
+import { Component, Inject, inject, signal, Signal, WritableSignal, Input, Output, EventEmitter, OnInit, OnDestroy, AfterContentInit, AfterViewInit, ElementRef, TemplateRef, ViewChild, Renderer2, NgModule } from '@angular/core';
 import { FormGroup, FormControl } from '@angular/forms';
 import { MsalService, MsalBroadcastService } from '@azure/msal-angular';
 import { HttpHeaders, HttpErrorResponse } from '@angular/common/http';
@@ -42,8 +42,11 @@ export abstract class NarfBaseComponent extends BaseComponent implements Unsaved
     objectContext: any = {};
     objectModel: any = {};
 
+    msalProgressSubscription: Subscription;
+
     _activeForm: any;
     _activeViewTemplate?: TemplateRef<any>;
+    _activeUserSignal: WritableSignal<User> = signal<User>(userDefault);
 
     _selectedDocument: any;
     _account: any = null;
@@ -68,6 +71,8 @@ export abstract class NarfBaseComponent extends BaseComponent implements Unsaved
     };
 
     showingProgress: boolean = false;
+
+    _isAuthenticatedSignal: WritableSignal<boolean> = signal(false);
 
     public _activeViewConstrain: string = 'WIDE';
     public _activeViewBorder: string = 'ALL';
@@ -106,6 +111,17 @@ export abstract class NarfBaseComponent extends BaseComponent implements Unsaved
         this.storage.prefix = env.storageConfig.storagePrefix || ['narf','setting'];
 
         var self = this;
+
+         this.msalProgressSubscription = this.eventHub.create('msalProgress').observable$.subscribe({
+            next: (status) => {
+                if(this._canDebug()) {
+                    console.debug('NarfBaseComponent: msalProgress event received: ' + JSON.stringify(status));
+                }
+                // this._isAuthenticatedSignal.set(this._msalService.instance.getActiveAccount()!=null);
+            }
+        });
+
+        // alert('init authenticated signal');
 
         // this.eventHub.astatChanged$.subscribe(astat => {
         //     this._initSecurity();
@@ -154,7 +170,7 @@ export abstract class NarfBaseComponent extends BaseComponent implements Unsaved
     }
 
     public override get isAuthenticated(): boolean {
-        return super.isAuthenticated;
+        return this._msalService.instance.getActiveAccount()!=null
     }
 
     public override get userDisplayName(): string {
@@ -173,6 +189,10 @@ export abstract class NarfBaseComponent extends BaseComponent implements Unsaved
         return this._activeUser;
     }
 
+    public get activeUserSignal(): WritableSignal<User> {
+        return this._activeUserSignal;
+    }
+
     public override get activeAccount(): any {
         return this._account;
     }
@@ -184,6 +204,7 @@ export abstract class NarfBaseComponent extends BaseComponent implements Unsaved
     override ngOnDestroy(): void {
         super.ngOnDestroy();
         this.onInitLayoutSubscription?.unsubscribe();
+        this.msalProgressSubscription?.unsubscribe();
     }
 
     _initView(): void {

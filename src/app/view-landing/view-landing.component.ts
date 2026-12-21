@@ -1,4 +1,4 @@
-import { inject, Component, OnInit, Renderer2, NgZone, signal } from '@angular/core';
+import { inject, Component, OnInit, Renderer2, NgZone, signal, AfterContentInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { FormControl, FormGroup, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -6,7 +6,7 @@ import { Observable, ObservableInput } from 'rxjs';
 import { take, first, filter, takeUntil } from 'rxjs/operators';
 
 import { MsalService, MsalModule, MsalBroadcastService, MSAL_INSTANCE } from '@azure/msal-angular';
-import { AuthenticationResult, BrowserUtils, InteractionStatus, InteractionType, EventType, EventMessage } from '@azure/msal-browser';
+import { AccountInfo, AuthenticationResult, BrowserUtils, InteractionStatus, InteractionType, EventType, EventMessage } from '@azure/msal-browser';
 
 
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -20,6 +20,7 @@ import { NarfService } from '../service/narf.service';
 import { C } from '@angular/cdk/keycodes';
 import { EntityQueryInfo } from '../entity';
 import { userDefault } from '../dictionary';
+import { Util as _Util } from '../Util';
 
 @Component({
   selector: 'app-view-landing',
@@ -28,7 +29,7 @@ import { userDefault } from '../dictionary';
   imports: [NarfLogIn, CommonModule, ReactiveFormsModule, RouterLink],
   standalone: true
 })
-export class ViewLandingComponent extends NarfBaseComponent {
+export class ViewLandingComponent extends NarfBaseComponent implements AfterContentInit {
   loading = false;
   submitted = false;
   loginStatus = 'LOGIN_UNKNOWN';
@@ -37,8 +38,6 @@ export class ViewLandingComponent extends NarfBaseComponent {
 
   private readonly msalService = inject(MsalService);
   private readonly msalBroadcastService = inject(MsalBroadcastService);
-
-  public isAuthenticatedSignal = signal(this.isAuthenticated);
 
   constructor (
       protected formBuilder: FormBuilder,
@@ -56,10 +55,79 @@ export class ViewLandingComponent extends NarfBaseComponent {
       //     // this.router.navigate([environment.pageHomeUrl]);
       // }
 
+      var self = this;
+
       this.loginForm = this.formBuilder.group({
           login_username: ['', Validators.required],
           login_password: ['', Validators.required]
       });
+
+    this.eventHub.userLoggedIn$.subscribe(result => {
+      console.debug('ViewLandingComponent: User logged in event received:');
+      // this.isAuthenticatedSignal.set(this._authenticationService.userContext.isAuthenticated);
+      // alert(self._msalService.instance.getActiveAccount());
+      self._isAuthenticatedSignal.set(true);
+
+
+      let fSetUser = (account: AccountInfo, result: AuthenticationResult) => {
+          // DEBUG
+          // alert('fSetUser: result: ' + result);
+
+          if (self.canDebug) {
+            console.debug('fSetUser: account: ', account, 'result: ', result);
+          }
+
+          let user = this.appState.userContext,
+          name = account.name || '',
+          accessTokenCached = this.appState.userContext && !_Util.isEmpty(this.appState.userContext.accessToken) ? this.appState.userContext.accessToken : '',
+          accessToken = (result && result.accessToken) ? result.accessToken : accessTokenCached;
+
+          user.isAuthenticated = true;
+          user.accessToken = accessToken;
+          user.firstName = name?.split(' ')[0] || '';
+          user.lastName = name?.split(' ')[1] || '';
+          user.displayName = account.name || '';
+          user.username = account.username || '';
+          user.userId = account.localAccountId || '';
+
+          // alert(`setting user: ${JSON.stringify(user)}`);
+
+          self.updateUser(user);
+          self._activeUserSignal.set(user);
+
+          if (result) {
+            this.appState.userContext.accessToken = result.accessToken;
+            this.appState.state.session['msalAccount'] = JSON.stringify(result.account || account);
+          }
+
+          this._isAuthenticatedSignal.set(true);
+      };
+
+
+      // alert(self._msalService.instance.getAllAccounts().length);
+      if(self._msalService.instance.getAllAccounts().length > 0) {
+        self._msalService.instance.setActiveAccount(self._msalService.instance.getAllAccounts()[0]);
+        fSetUser(self._msalService.instance.getAllAccounts()[0], result);
+      }
+      // alert(self._isAuthenticatedSignal());
+      console.debug(result);
+    });
+
+    this.eventHub.userLoggedOut$.subscribe(result => {
+      console.debug('ViewLandingComponent: User logged out event received:');
+      // this._isAuthenticatedSignal.set(false);
+      // this.isAuthenticatedSignal.set(this._authenticationService.userContext.isAuthenticated);
+      console.debug(result);
+    });
+
+    this.msalProgressSubscription = this.eventHub.get('msalProgress').observable$.subscribe({
+        next: (status) => {
+            if(this._canDebug()) {
+                console.debug('ViewLandingComponent: msalProgress event received: ' + JSON.stringify(status));
+            }
+            // this._isAuthenticatedSignal.set(this._msalService.instance.getActiveAccount()!=null);
+        }
+    });
   }
 
   override ngOnInit(): void {
@@ -70,19 +138,22 @@ export class ViewLandingComponent extends NarfBaseComponent {
     // console.debug('ActiveUser:');
     // console.debug(this.activeUser);
     // console.debug('IsAuthenticated: ' + this.isAuthenticated);
-    
+  }
 
-    this.eventHub.userLoggedIn$.subscribe(result => {
-      console.debug('User logged in event received:');
-      // this.isAuthenticatedSignal.set(this._authenticationService.userContext.isAuthenticated);
-      console.debug(result);
-    });
+  override ngAfterContentInit(): void {
+    super.ngAfterContentInit();
+    // this._isAuthenticatedSignal.set(this.msalService.instance.getActiveAccount()!=null);
+  }
 
-    this.eventHub.userLoggedOut$.subscribe(result => {
-      console.debug('User logged out event received:');
-      // this.isAuthenticatedSignal.set(this._authenticationService.userContext.isAuthenticated);
-      console.debug(result);
-    });
+  override ngAfterViewInit(): void {
+    super.ngAfterViewInit();
+    if(this.msalService.instance.getActiveAccount()) {
+      this._isAuthenticatedSignal.set(this.msalService.instance.getActiveAccount()!=null);
+    }
+  }
+
+  public initAuthenticatedSignal(): void {
+    // this._isAuthenticatedSignal.set(this.msalService.instance.getActiveAccount()!=null);
   }
 
   // override get isAuthenticated(): boolean {

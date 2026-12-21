@@ -21,11 +21,11 @@
             </div>
             <div class="form-body">
                 <div class="form-group cover-width justify-center align-items-center">
-                  @if(_authenticationService.userContext.isAuthenticated) {
+                  @if(_isAuthenticatedSignal()) {
                     <div class="input-group-column overflow-visible justify-center align-items-center" style="gap:1em;">
                       <div class="inline-block flex-item-1">
                         <span class="bold font-xxxlg">
-                          Hello {{ activeUser.firstName }}!
+                          Hello {{ _activeUserSignal().firstName || activeUser.firstName }}!
                         </span>
                       </div>
                       <div routerLink="/dashboard" class="flex-item-1" class="button">&nbsp;CONTINUE&nbsp;</div>
