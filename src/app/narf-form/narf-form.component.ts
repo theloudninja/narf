@@ -325,7 +325,7 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
 
       this.form.stateStatus.set('LOADING');
 
-      this.getSystemAccessOptions({ department_id: this._workingRecord.assigneeDepartmentId }).subscribe(result => {
+      this.getSystemAccessOptions({ department_id: this._workingRecord.assigneeDepartmentId, state_status_code: 'ACTIVE' }).subscribe(result => {
 
         // DEBUG
         // alert(result.length);
@@ -333,11 +333,15 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
         let options = self._workingRecord.systemAccessOptions();
         for(let m in options) {
           let option = options[m];
-          option['visible'] = false;
+          option['visible'] = true;
+          option['checked'] = false;
         }
 
         result.forEach((option: any) => {
-          options[option.systemAccessOptionId]['visible'] = true;
+          if(option.systemAccessOptionId in options) {
+            options[option.systemAccessOptionId]['visible'] = true;
+            options[option.systemAccessOptionId]['checked'] = true;
+          }
         });
 
         this.form.stateStatus.set('READY');
@@ -493,7 +497,7 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
       this.form.stateStatus.set('LOADING');
 
       // get and assign options just for the access record
-      this.getSystemAccessOptions({ access_record_id: record.accessRecordId }).subscribe(result => {
+      this.getSystemAccessOptions({ access_record_id: record.accessRecordId, state_status_code: 'ACTIVE' }).subscribe(result => {
 
         console.debug('onLoadAccessRecord: getSystemAccessOptions:');
 
@@ -516,7 +520,7 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
           // }
         }
 
-        this.getSystemAccessOptions({ department_id: self._workingRecord.assigneeDepartmentId }).subscribe(result => {
+        this.getSystemAccessOptions({ department_id: self._workingRecord.assigneeDepartmentId, state_status_code: 'ACTIVE' }).subscribe(result => {
           self.form.stateStatus.set('LOADING');
           
           if(!Util.isEmptyResultset(result)) {
@@ -585,7 +589,7 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
       }
 
       // fill in the request onDepartmentChanged with system access options selected
-      this.getSystemAccessOptions({ access_request_id: request.accessRequestId }).subscribe(result => {
+      this.getSystemAccessOptions({ access_request_id: request.accessRequestId, state_status_code: 'ACTIVE' }).subscribe(result => {
         console.debug('this.onLoadAccessRequest: filling access requests with system access options: ');
         // let foundRequest = this._workingRecord.accessRequests.find((item: any)=>item.accessRequestId==request.accessRequestId);
         console.debug(request);
@@ -673,7 +677,7 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
       self._departments = result;
     });
 
-    this.getSystemAccessOptions().subscribe(result => {
+    this.getSystemAccessOptions({state_status_code: 'ACTIVE'}).subscribe(result => {
       let options: any = {};
       self._systemAccessOptions.set({});
       self._workingRecord.systemAccessOptions.set({});
@@ -683,7 +687,7 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
         options[option.systemAccessOptionId] = {};
         options[option.systemAccessOptionId] = option;
         options[option.systemAccessOptionId]['checked'] = false;
-        options[option.systemAccessOptionId]['visible'] = false;
+        options[option.systemAccessOptionId]['visible'] = true;
       }
 
       self._systemAccessOptions.set(options);
@@ -807,7 +811,7 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
       let option: any = options[m];
       if(option.systemAccessOptionId in optionsRef) {
         optionsRef[option.systemAccessOptionId]['checked'] = false;
-        optionsRef[option.systemAccessOptionId]['visible'] = false;
+        optionsRef[option.systemAccessOptionId]['visible'] = true;
       }
     }
     this._workingRecord.systemAccessOptions.set(optionsRef);

@@ -39,22 +39,29 @@
   <div class="flex flow-column cover-width justify-center align-items-center center gap-sm" style="min-width:75%;">
       <div class="flex flow-column cover-width-80-pct center font-md gap-sm padding-tb-lg">
           <div class="flex flow-row padding-md bg-efefef border-box">
-            <div class="flex-item-70-pct bold">Display Name</div>
-            <div class="flex-item-70-pct bold text-center">Departments</div>
-            <div class="flex-item-15-pct bold">Sort</div>
-            <div class="flex-item-15-pct site-link clickable bold">&nbsp;</div>
+            <div class="flex-item-25-pct bold">Display Name</div>
+            <div class="flex-item-25-pct bold text-center">State</div>
+            <div class="flex-item-25-pct bold text-center">Departments</div>
+            <div class="flex-item-20-pct bold">Sort</div>
+            <div class="flex-item-5-pct site-link clickable bold">&nbsp;</div>
           </div>
           <div class="flex flow-row gap-sm" *ngFor="let option of _options()">
-              <div class="flex-item-70-pct bold" style="font-size:1.25em;">
+              <div class="flex-item-25-pct bold" style="font-size:1.25em;">
                 <input type="text" value="{{ option.displayName }}" class="font-lg" style="max-width:225px;" size="10" maxlength="50" [(ngModel)]="option.displayName" autoTrigger [autoTriggerDelay]="1000" (autoTriggerCall)="updateOption(option, $event)" />
               </div>
-              <div class="flex-item-70-pct text-center">
+              <div class="flex-item-25-pct text-center">
+                <select [(ngModel)]="option.stateStatusCode" autoTrigger [autoTriggerDelay]="1000" (autoTriggerCall)="updateOption(option, $event)">
+                  <option value="ACTIVE">ACTIVE</option>
+                  <option value="INACTIVE">INACTIVE</option>
+                </select>
+              </div>
+              <div class="flex-item-25-pct text-center">
                 <a routerLink="/departments/{{ option.systemAccessOptionId }}" class="site-link clickable bold button">VIEW</a>
               </div>
-              <div class="flex-item-15-pct">
+              <div class="flex-item-20-pct">
                 <input type="text" value="{{ option.sort }}" class="cover-40x40 text-center font-lg" style="max-width:50px;min-width:40px;" size="1" maxlength="3" [(ngModel)]="option.sort" autoTrigger [autoTriggerDelay]="1000" (autoTriggerCall)="updateOption(option, $event)" />
               </div>
-              <div class="flex-item-15-pct site-link clickable bold underline" style="color:var(--basecss-primary-color-hover);" (click)="deleteOption(option)"><i class="fa-sharp-duotone fa-trash font-xlg"></i></div>
+              <div class="flex-item-5-pct site-link clickable bold underline" style="color:var(--basecss-primary-color-hover);" (click)="deleteOption(option)"><i class="fa-sharp-duotone fa-trash font-xlg"></i></div>
           </div>
           <div class="flex flow-row gap-sm align-items-center justify-center" style="max-width:480px;">
             <div class="flex-item-70-pct bold" style="font-size:1.25em;">

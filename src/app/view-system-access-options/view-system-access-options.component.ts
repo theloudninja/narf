@@ -120,7 +120,7 @@ export class ViewSystemAccessOptionsComponent extends NarfBaseComponent implemen
   updateOption(option: any, event: any): void {
     event.stopPropagation();
 
-    let url: string = env.apiConfig.narfApiUri + 'narf/updatesystemaccessoption?system_access_option_id=' + option.systemAccessOptionId +'&sort=' + option.sort + '&display_name=' + encodeURIComponent(option.displayName);
+    let url: string = env.apiConfig.narfApiUri + 'narf/updatesystemaccessoption?system_access_option_id=' + option.systemAccessOptionId +'&sort=' + option.sort + '&display_name=' + encodeURIComponent(option.displayName) + '&state_status_code=' + option.stateStatusCode;
 
     let callbackError: Function = (err: any) => {
       console.debug(err);
