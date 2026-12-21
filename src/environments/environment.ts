@@ -18,8 +18,8 @@ export const environment = {
     REDIRECT_URI_AFTER_LOGIN: '/dashboard/',
     ENDPOINT_URI: '/',
     AUTH_URI: '/auth/',
-    AUTH_URI_USE_PORT: true,
-    AUTH_URI_USE_HTTPS: false,
+    AUTH_URI_USE_PORT: false,
+    AUTH_URI_USE_HTTPS: true,
     API_CLIENT_ID: '/',
     API_CLIENT_ACCESS: 'user.read', // or your custom API scope
     SCOPES: ['openid', 'profile', 'offline_access', 'api://b0d71b77-7693-4fa3-aaa7-26c1a53c500b/KHRWebAPI.Access'] // ['api://guid-for-azure-api-registration/WebApi.Access'],
