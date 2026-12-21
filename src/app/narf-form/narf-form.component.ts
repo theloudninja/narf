@@ -1552,19 +1552,32 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
      // _workingRecord.stateStatusCode=='PENDING' // to confirm
      // _workingRecord.stateStatusCode=='ACTIVE' // to update active record
 
-     var self = this;
-     let record = this._getRecord();
+    var self = this;
+    let record = this._getRecord();
 
       this._initHttpOptions();
 
-     for(let m in record.systemAccessOptions) {
-      let option: any = record.systemAccessOptions[m];
+    //  for(let m in record.systemAccessOptions) {
+    //   let option: any = record.systemAccessOptions[m];
 
-      if(!option.checked) {
-        delete record.systemAccessOptions[m];
-        continue;
+    //   if(!option.checked) {
+    //     delete record.systemAccessOptions[m];
+    //     continue;
+    //   }
+    // }
+
+    let optionsRef: any = record.systemAccessOptions();
+      for(let m in optionsRef) {
+        let option: any = optionsRef[m];
+
+        if(!option.checked) {
+          delete optionsRef[m];
+          continue;
+        }
+        // systemAccessOptions[option.systemAccessOptionId] = Util.clone(option);
       }
-    }
+
+      record.systemAccessOptions = optionsRef;
 
      this._dialog.Config = { width: '60%', height: '10rem' };
 
@@ -1595,8 +1608,6 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
               this.openFxStageCompleted();
 
               setTimeout(()=> {
-                this.closeFxStage();
-
                 // for request records
                 if(self.form.mode().indexOf('REQUEST_') == 0) {
                   self._resetForm();
@@ -1610,10 +1621,11 @@ export class NarfFormComponent extends NarfBaseComponent implements OnInit, OnDe
                   self.selectAccessRecord(record);
                   self._applyUI();
                 }
+                this.closeFxStage();
 
-              }, 5000);
+              }, 2000);
             }
-          }, 5000);
+          }, 3000);
         });
       }
     });
